@@ -104,14 +104,18 @@ Route::prefix('admin')->middleware(['auth', 'verified', 'is_admin'])->group(func
     Route::resource('/receipts', ReceiptsController::class, ['as' => 'admin']);
 
     /*Ledgers*/
-    Route::get('/ledgers', [LedgersController::class, 'ledger'])->name('admin.ledgers.ledger');
-    Route::get('/ledgers/accounts_summary', [LedgersController::class, 'accounts_summary'])->name('admin.ledgers.accounts_summary');
+    Route::middleware(['check_ledger_privilege'])->group(function () {
+        Route::get('/ledgers', [LedgersController::class, 'ledger'])->name('admin.ledgers.ledger');
+        Route::get('/ledgers/accounts_summary', [LedgersController::class, 'accounts_summary'])->name('admin.ledgers.accounts_summary');
+        Route::get('/ledgers/client_ledger', [LedgersController::class, 'client_ledger'])->name('admin.ledgers.client_ledger');
+    });
     Route::get('/ledgers/employee_salaries', [LedgersController::class, 'employee_salaries'])->name('admin.ledgers.employee_salaries');
-    Route::get('/ledgers/client_ledger', [LedgersController::class, 'client_ledger'])->name('admin.ledgers.client_ledger'); 
 
     /*Shifts*/
     Route::get('/shifts', [ShiftsController::class, 'index'])->name('admin.shifts.index');
+    Route::get('/shifts/client-rates', [ShiftsController::class, 'clientRates'])->name('admin.shifts.client_rates');
     Route::post('/shifts/clock-in', [ShiftsController::class, 'clockIn'])->name('admin.shifts.clockIn');
+    Route::patch('/shifts/{shift}/client-rate', [ShiftsController::class, 'updateClientRate'])->name('admin.shifts.update_client_rate');
     Route::get('/shifts/{shift}/edit', [ShiftsController::class, 'edit'])->name('admin.shifts.edit');
     Route::patch('/shifts/{shift}', [ShiftsController::class, 'update'])->name('admin.shifts.update');
     Route::patch('/shifts/{shift}/clock-out', [ShiftsController::class, 'clockOut'])->name('admin.shifts.clockOut');

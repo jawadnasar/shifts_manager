@@ -13,7 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
                                                                                  
         $middleware->alias(
-            ['is_admin' => \App\Http\Middleware\IsAdmin::class] // Admin middleware
+            ['is_admin' => \App\Http\Middleware\IsAdmin::class, // Admin middleware
+             'check_ledger_privilege' => \App\Http\Middleware\CheckLedger::class]
         ); 
     })
     ->withExceptions(function (Exceptions $exceptions) {
