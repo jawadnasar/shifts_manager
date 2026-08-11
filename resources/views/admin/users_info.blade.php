@@ -104,7 +104,9 @@
                                     <td>
                                         <a href="{{route('admin.users_info.show', $row->id)}}" class="btn btn-sm btn-primary">Show</a>
                                         <a href="{{route('security_agency_recruitment_form.edit', $row->id)}}" class="btn btn-sm btn-primary">Update</a>
-                                        <a href="{{route('admin.user_privileges.edit', $row->id)}}" class="btn btn-sm btn-primary">Privileges</a>
+                                        @if(Auth::user() && Auth::user()->pri_setprivileges)
+                                            <a href="{{route('admin.user_privileges.edit', $row->id)}}" class="btn btn-sm btn-primary">Privileges</a>
+                                        @endif
                                     </td>
                                 </tr>
                             @endforeach

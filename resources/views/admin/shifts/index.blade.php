@@ -4,9 +4,14 @@
 <div class="container-fluid pt-4 px-4">
     <div class="d-flex align-items-center justify-content-between mb-4">
         <h5 class="mb-0">Shifts Management</h5>
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#clockInModal">
-            <i class="fa fa-clock"></i> Clock In
-        </button>
+        <div class="d-flex gap-2">
+            @if(Auth::user()->pri_client_shift_rate)
+                <a href="{{ route('admin.shifts.client_rates') }}" class="btn btn-secondary">Client Shift Rates</a>
+            @endif
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#clockInModal">
+                <i class="fa fa-clock"></i> Clock In
+            </button>
+        </div>
     </div>
 
     <div class="bg-light rounded p-4 mb-3">

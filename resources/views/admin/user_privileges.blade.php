@@ -24,6 +24,12 @@
                             </div>
                             <div class="col-sm-6 col-md-4 col-lg-3">
                                 <div class="form-group">
+                                    <label for="pri_checkLedger">Check Ledger</label>
+                                    <input type="checkbox" id="pri_checkLedger" name="pri_checkLedger" @if($user->pri_checkLedger) checked @endif>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-3">
+                                <div class="form-group">
                                     <label for="pri_addreceipt">Add Receipt</label>
                                     <input type="checkbox" id="pri_addreceipt" name="pri_addreceipt" @if($user->pri_addreceipt) checked @endif>
                                 </div>
@@ -74,6 +80,12 @@
                                 <div class="form-group">
                                     <label for="pri_adduser">Add User</label>
                                     <input type="checkbox" id="pri_adduser" name="pri_adduser" @if($user->pri_adduser) checked @endif>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-4 col-lg-3">
+                                <div class="form-group">
+                                    <label for="pri_client_shift_rate">Client Shift Rate</label>
+                                    <input type="checkbox" id="pri_client_shift_rate" name="pri_client_shift_rate" @if($user->pri_client_shift_rate) checked @endif>
                                 </div>
                             </div>
                         </div>

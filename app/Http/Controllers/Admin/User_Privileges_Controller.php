@@ -71,6 +71,8 @@ class User_Privileges_Controller extends Controller
             $user->pri_addexpenses = $request->has('pri_addexpenses');
             $user->pri_editexpenses = $request->has('pri_editexpenses');
             $user->pri_adduser = $request->has('pri_adduser');
+            $user->pri_checkLedger = $request->has('pri_checkLedger');
+            $user->pri_client_shift_rate = $request->has('pri_client_shift_rate');
 
             $user->save();
             if ($user->wasChanged()) {

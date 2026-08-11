@@ -8,6 +8,7 @@ use App\Models\ClockEntry;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Carbon\Carbon as Carbon;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Account;
 
 class ShiftsController extends Controller
@@ -185,7 +186,7 @@ class ShiftsController extends Controller
         $shift->update([
             'total_hours' => $totalHours,
             'total_pay_user' => $totalHours * $shift->user_rate,
-            'client_rate' => $shift->total_billed_client / $totalHours, // Avoid division by zero
+            'client_rate' => $totalHours > 0 ? $shift->total_billed_client / $totalHours : $shift->client_rate,
         ]);
     }
 
@@ -193,5 +194,84 @@ class ShiftsController extends Controller
     {
         $shift = Shift::with('user', 'clockEntries')->findOrFail($id);
         return view('admin.shifts.show', compact('shift'));
+    }
+
+    public function clientRates(Request $request)
+    {
+        if (! Auth::user()->pri_client_shift_rate) {
+            return abort(403);
+        }
+
+        $validated = $request->validate([
+            'date_from' => ['nullable', 'date'],
+            'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
+            'user_id' => ['nullable', 'integer', 'exists:users,id'],
+            'client_id' => ['nullable', 'integer', 'exists:accounts,accountid'],
+            'show_all' => ['nullable', 'in:1'],
+        ]);
+
+        $shifts = Shift::query()
+            ->with('user', 'client')
+            ->when(empty($validated['show_all']), function ($query) {
+                $query->where('client_rate', 0)
+                      ->where('total_billed_client', 0);
+            })
+            ->when(! empty($validated['date_from']), function ($query) use ($validated) {
+                $query->whereDate('shift_date', '>=', $validated['date_from']);
+            })
+            ->when(! empty($validated['date_to']), function ($query) use ($validated) {
+                $query->whereDate('shift_date', '<=', $validated['date_to']);
+            })
+            ->when(! empty($validated['user_id']), function ($query) use ($validated) {
+                $query->where('user_id', $validated['user_id']);
+            })
+            ->when(! empty($validated['client_id']), function ($query) use ($validated) {
+                $query->where('client_id', $validated['client_id']);
+            })
+            ->orderByDesc('shift_date')
+            ->orderByDesc('id')
+            ->paginate(20)
+            ->withQueryString();
+
+        $users = User::query()->orderBy('name')->get();
+        $accounts = Account::query()->where('is_active', true)->orderBy('company')->orderBy('name')->get();
+
+        return view('admin.shifts.client_rates', compact('shifts', 'users', 'accounts'));
+    }
+
+    public function updateClientRate(Request $request, $id)
+    {
+        if (! Auth::user()->pri_client_shift_rate) {
+            return abort(403);
+        }
+
+        $shift = Shift::findOrFail($id);
+
+        $request->validate([
+            'client_rate' => ['required', 'numeric', 'min:0'],
+            'total_billed_client' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        $clientRate = (float) $request->input('client_rate', 0);
+        $totalBilledClient = (float) $request->input('total_billed_client', 0);
+
+        if ($totalBilledClient === 0 && $clientRate > 0 && $shift->total_hours > 0) {
+            $totalBilledClient = round($clientRate * $shift->total_hours, 2);
+        } elseif ($clientRate === 0 && $totalBilledClient > 0 && $shift->total_hours > 0) {
+            $clientRate = round($totalBilledClient / $shift->total_hours, 2);
+        }
+
+        $shift->update([
+            'client_rate' => $clientRate,
+            'total_billed_client' => $totalBilledClient,
+        ]);
+
+        return redirect()->route('admin.shifts.client_rates', [
+            'date_from' => $request->input('date_from'),
+            'date_to' => $request->input('date_to'),
+            'show_all' => $request->input('show_all'),
+            'user_id' => $request->input('user_id'),
+            'client_id' => $request->input('client_id'),
+        ])->with('success', 'Shift client rate updated successfully.');
     }
 }

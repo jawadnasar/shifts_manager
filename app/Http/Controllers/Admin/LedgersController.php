@@ -9,12 +9,21 @@ use App\Models\Shift;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class LedgersController extends Controller
 {
 
+    protected function ensureLedgerPrivilege()
+    {
+        if (! Auth::user()?->pri_checkLedger) {
+            abort(403);
+        }
+    }
+
     public function ledger(Request $request){
+        $this->ensureLedgerPrivilege();
         $accounts = Account::where('is_active', true)->get();       // ACCOUNTS
 
         $ledgerData = $this->balance_and_ledger_calculator($request);
@@ -181,6 +190,7 @@ class LedgersController extends Controller
     /** Client Ledger - Show shifts billed to clients with 20% tax */
     public function client_ledger(Request $request)
     {
+        $this->ensureLedgerPrivilege();
         $validated = $request->validate([
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],

@@ -188,6 +188,7 @@ return new class extends Migration {
                     `total_billed_client` = IFNULL(NULLIF(total_billed_client, 0), v_total_hours * client_rate)
                 WHERE `id` = NEW.shift_id;
 
+                # If the shift_id has changed, we need to update the old shift's total_hours and total_pay_user as well
                 IF OLD.shift_id <> NEW.shift_id THEN
 
                     SELECT IFNULL(SUM(TIMESTAMPDIFF(SECOND, clock_in_datetime, clock_out_datetime)) / 3600, 0)
