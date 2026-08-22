@@ -18,6 +18,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\security_agency\Recruitment_Form_Controller;
 use App\Http\Controllers\ServicesController;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,8 @@ Route::get('/services/shopping-malls-security-detail', [ServicesController::clas
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact/add', [ContactController::class, 'add'])->name('contact.add');
+Route::get('/reviews', [ReviewController::class, 'index'])->name('reviews');
+Route::post('/reviews/add', [ReviewController::class, 'store'])->name('reviews.add');
 
 // Blog Routes On Front Website
 Route::get('/blog', [BlogController::class, 'index'])->name('blog');

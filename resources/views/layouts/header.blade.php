@@ -15,6 +15,8 @@
                 <img src="{{ asset('front-theme/images/services_bg.jpg') }}" alt="Services">
             @elseif(Route::currentRouteName() == 'contact')
                 <img src="{{ asset('front-theme/images/contact-bg.jpg') }}" alt="Contact">
+            @elseif(Route::currentRouteName() == 'reviews')
+                <img src="{{ asset('front-theme/images/reviews-bg.jpg') }}" alt="Reviews">
             @elseif(Route::currentRouteName() == 'blog')
                 <img src="{{ asset('front-theme/images/blog-bg.jpg') }}" alt="Blog">
             @elseif(Route::currentRouteName() == 'apply' || Route::currentRouteName() == 'security_agency_recruitment_form.create')
@@ -95,6 +97,9 @@
 
                             <li class="nav-item {{ Route::currentRouteName() == 'contact' ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('contact') }}"> Contact us</a>
+                            </li>
+                            <li class="nav-item {{ Route::currentRouteName() == 'reviews' ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('reviews') }}">Reviews</a>
                             </li>
                             <li class="nav-item {{ Route::currentRouteName() == 'blog' ? 'active' : '' }}">
                                 <a class="nav-link" href="{{ route('blog') }}">Blog</a>
