@@ -1,229 +1,94 @@
-<div class="hero_area">
-    <!-- header section strats -->
-    <div class="hero_bg_box">
-        <!-- <div class="img-box">
-        <img src="{{ asset('front-theme/images/hero-bg.jpg') }}" alt="">
-      </div> -->
-
-
-        <div class="img-box">
-            @if (Route::currentRouteName() == 'home')
-                <img src="{{ asset('front-theme/images/hero-bg.jpg') }}" alt="Home">
-            @elseif(Route::currentRouteName() == 'about')
-                <img src="{{ asset('front-theme/images/about_bg.jpg') }}" alt="About">
-            @elseif(Route::currentRouteName() == 'services')
-                <img src="{{ asset('front-theme/images/services_bg.jpg') }}" alt="Services">
-            @elseif(Route::currentRouteName() == 'contact')
-                <img src="{{ asset('front-theme/images/contact-bg.jpg') }}" alt="Contact">
-            @elseif(Route::currentRouteName() == 'reviews')
-                <img src="{{ asset('front-theme/images/reviews-bg.jpg') }}" alt="Reviews">
-            @elseif(Route::currentRouteName() == 'blog')
-                <img src="{{ asset('front-theme/images/blog-bg.jpg') }}" alt="Blog">
-            @elseif(Route::currentRouteName() == 'apply' || Route::currentRouteName() == 'security_agency_recruitment_form.create')
-                <img src="{{ asset('front-theme/images/apply-bg.jpg') }}" alt="Apply">
-            @elseif(Route::currentRouteName() == 'reception-security-detail')
-                <img src="{{ asset('front-theme/images/reception-security-bg.jpg') }}" alt="Reception Security">
-            @elseif(Route::currentRouteName() == 'site-security-detail')
-                <img src="{{ asset('front-theme/images/site-security-bg.jpg') }}" alt="Site Security">
-            @elseif(Route::currentRouteName() == 'door-security-detail')
-                <img src="{{ asset('front-theme/images/door-security-bg.jpg') }}" alt="Door Security">
-            @elseif(Route::currentRouteName() == 'events-security-detail')
-                <img src="{{ asset('front-theme/images/events-security-bg.jpg') }}" alt="Events Security">
-            @elseif(Route::currentRouteName() == 'personal-body-guard-security-detail')
-                <img src="{{ asset('front-theme/images/personal-body-guard-bg.jpg') }}" alt="Personal Body Guard">
-            @elseif(Route::currentRouteName() == 'shopping-malls-security-detail')
-                <img src="{{ asset('front-theme/images/shopping-malls-bg.jpg') }}" alt="Shopping Malls Security">
-            @else
-                <img src="{{ asset('front-theme/images/default-bg.jpg') }}" alt="Default">
-            @endif
-
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+    <div class="utility-bar">
+        <div class="container utility-bar__inner">
+            <p>SIA-licensed security across the United Kingdom</p>
+            @php
+                $companyPhone = config('app.company.phone') ?: '+44 7404 989621';
+                $companyEmail = config('app.company.email') ?: 'admin@trkprotectors.com';
+            @endphp
+            <div class="utility-bar__links">
+                <a href="tel:{{ $companyPhone }}">
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                    <span>{{ $companyPhone }}</span>
+                </a>
+                <a href="mailto:{{ $companyEmail }}">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                    <span>{{ $companyEmail }}</span>
+                </a>
+                <span class="utility-bar__hours">
+                    <i class="fa fa-clock-o" aria-hidden="true"></i>
+                    24/7
+                </span>
+            </div>
         </div>
-
     </div>
 
-    <header class="header_section">
-        <div class="header_top">
-            <div class="container-fluid">
-                <div class="contact_link-container">
-                    <a href="" class="contact_link1 text-white">
-                        <i class="fa fa-map-marker" aria-hidden="true"></i>
-                        <span>
-                            Top-notch Security Solutions
-                        </span>
-                    </a>
-                    <a href="" class="contact_link2 text-white">
-                        <i class="fa fa-phone" aria-hidden="true"></i>
-                        <span>
-                            {{ env('COMPANY_PHONE') }}
-                        </span>
-                    </a>
-                    <a href="" class="contact_link3 text-white">
-                        <i class="fa fa-envelope" aria-hidden="true"></i>
-                        <span>
-                            {{ env('COMPANY_EMAIL') }}
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="header_bottom">
-            <div class="container-fluid">
-                <nav class="navbar navbar-expand-lg custom_nav-container">
-                    <a class="navbar-brand" href="index.html">
-                        <a class="navbar-brand" href="{{ route('home') }}">
-                            <img src="{{ asset('front-theme/images/main_logo.png') }}" alt=""
-                                style="width:120px;height:120px;">
-                        </a>
-                    </a>
-                    <button class="navbar-toggler" type="button" data-toggle="collapse"
-                        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                        <span class=""></span>
-                    </button>
+    <div class="nav-bar">
+        <div class="container nav-bar__inner">
+            <a class="brand" href="{{ route('home') }}">
+                <img src="{{ asset('front-theme/images/main_logo.png') }}" alt="{{ config('app.name') }}">
+                <span class="brand__text">
+                    <strong>{{ config('app.name') }}</strong>
+                    <small>Your safety, our responsibility</small>
+                </span>
+            </a>
 
-                    <div class="collapse navbar-collapse ml-auto" id="navbarSupportedContent">
-                        <ul class="navbar-nav  ">
-                            <li class="nav-item {{ Route::currentRouteName() == 'home' ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('home') }}">Home <span
-                                        class="sr-only">(current)</span></a>
-                            </li>
-                            <li class="nav-item {{ Route::currentRouteName() == 'about' ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('about') }}">About Us </a>
-                            </li>
-                            <li
-                                class="nav-item {{ Route::is('services', 'reception-security-detail', 'site-security-detail', 'door-security-detail', 'events-security-detail', 'personal-body-guard-security-detail', 'shopping-malls-security-detail') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('services') }}"> Services</a>
-                            </li>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-                            <li class="nav-item {{ Route::currentRouteName() == 'contact' ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('contact') }}"> Contact us</a>
-                            </li>
-                            <li class="nav-item {{ Route::currentRouteName() == 'reviews' ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('reviews') }}">Reviews</a>
-                            </li>
-                            <li class="nav-item {{ Route::currentRouteName() == 'blog' ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('blog') }}">Blog</a>
-                            </li>
-                            <li
-                                class="nav-item {{ Route::currentRouteName() == 'security_agency_recruitment_form' ? 'active' : '' }}">
-                                {{-- <a class="nav-link" href="{{ route('apply') }}">Apply</a> --}}
-                                <a class="nav-link"
-                                    href="{{ route('security_agency_recruitment_form.create') }}">Recruitment</a>
-                            </li>
-
-                            <li class="nav-item">
-                                @if (auth()->check())
-                                    <a class="nav-link" href="{{ route('logout') }}"
-                                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                        Logout
-                                    </a>
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                        style="display: none;">
-                                        @csrf
-                                    </form>
-                                @else
-                                    <a class="nav-link" href="{{ route('login') }}">
-                                        Login
-                                    </a>
-                                @endif
-                            </li>
-
+            <div class="nav-panel" id="primaryNav">
+                <ul class="nav-list">
+                    <li class="{{ Route::currentRouteName() == 'home' ? 'is-active' : '' }}">
+                        <a href="{{ route('home') }}">Home</a>
+                    </li>
+                    <li class="{{ Route::currentRouteName() == 'about' ? 'is-active' : '' }}">
+                        <a href="{{ route('about') }}">About</a>
+                    </li>
+                    <li class="nav-drop {{ Route::is('services', 'reception-security-detail', 'site-security-detail', 'door-security-detail', 'events-security-detail', 'mobile-patrolling-security-detail', 'shopping-malls-security-detail') ? 'is-active' : '' }}">
+                        <a class="nav-drop__link" href="{{ route('services') }}">Services</a>
+                        <button class="nav-drop__toggle" type="button" aria-label="Show services"></button>
+                        <ul class="nav-drop__menu">
+                            <li><a class="{{ Route::currentRouteName() == 'reception-security-detail' ? 'is-active' : '' }}" href="{{ route('reception-security-detail') }}">Reception</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'site-security-detail' ? 'is-active' : '' }}" href="{{ route('site-security-detail') }}">Construction Site</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'door-security-detail' ? 'is-active' : '' }}" href="{{ route('door-security-detail') }}">Door Supervisor</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'events-security-detail' ? 'is-active' : '' }}" href="{{ route('events-security-detail') }}">Event Security</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'mobile-patrolling-security-detail' ? 'is-active' : '' }}" href="{{ route('mobile-patrolling-security-detail') }}">Mobile Patrolling</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'shopping-malls-security-detail' ? 'is-active' : '' }}" href="{{ route('shopping-malls-security-detail') }}">Shopping Malls</a></li>
                         </ul>
-                    </div>
-                </nav>
+                    </li>
+                    <li class="{{ Route::currentRouteName() == 'reviews' ? 'is-active' : '' }}">
+                        <a href="{{ route('reviews') }}">Reviews</a>
+                    </li>
+                    <li class="{{ Route::is('blog', 'blog.detail') ? 'is-active' : '' }}">
+                        <a href="{{ route('blog') }}">Blog</a>
+                    </li>
+                    <li class="{{ Route::currentRouteName() == 'contact' ? 'is-active' : '' }}">
+                        <a href="{{ route('contact') }}">Contact</a>
+                    </li>
+                    <li class="{{ Route::currentRouteName() == 'security_agency_recruitment_form.create' ? 'is-active' : '' }}">
+                        <a href="{{ route('security_agency_recruitment_form.create') }}">Careers</a>
+                    </li>
+                </ul>
+
+                <div class="nav-actions">
+                    @if (auth()->check())
+                        @if (auth()->user()->user_type === 'admin')
+                            <a class="btn-ink btn-sm-pill" href="{{ route('dashboard') }}">Dashboard</a>
+                        @endif
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button class="btn-line btn-sm-pill" type="submit">Logout</button>
+                        </form>
+                    @else
+                        <a class="btn-ink btn-sm-pill" href="{{ route('login') }}">Login</a>
+                    @endif
+                    <a class="btn-gold btn-sm-pill" href="{{ route('contact') }}">Get a Quote</a>
+                </div>
             </div>
         </div>
-    </header>
-    <!-- end header section -->
-    <!-- slider section -->
-    <section class=" slider_section ">
-        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-md-7">
-                                <div class="detail-box">
-                                    <h1>
-                                        Protect your business <br>
-                                        <span>
-                                            with expert security
-                                        </span>
-                                    </h1>
-                                    <p>
-                                        Dedicated to delivering top-notch security services you can trust.
-                                    </p>
-
-                                    <div class="btn-box">
-                                        <a href="{{ route('services') }}" class="btn-1"> Read more </a>
-                                        <a href="{{ route('contact') }}" class="btn-2">Contact Us</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item ">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-md-7">
-                                <div class="detail-box">
-                                    <h1>
-                                        Security Staffing <br>
-                                        <span>
-                                            For retail, construction & more
-                                        </span>
-                                    </h1>
-                                    <p>
-                                        Delivering unmatched protection and peace of mind for a safer tomorrow.
-                                    </p>
-
-                                    <div class="btn-box">
-                                        <a href="{{ route('services') }}" class="btn-1"> Read more </a>
-                                        <a href="{{ route('contact') }}" class="btn-2">Contact Us</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item ">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-md-7">
-                                <div class="detail-box">
-                                    <h1>
-                                        Protecting You <br>
-                                        <span>
-                                            At Every Step
-                                        </span>
-                                    </h1>
-                                    <p>
-                                        Providing reliable and comprehensive security solutions tailored to your needs.
-                                    </p>
-                                    <div class="btn-box">
-                                        <a href="{{ route('services') }}" class="btn-1"> Read more </a>
-                                        <a href="{{ route('contact') }}" class="btn-2">Contact Us</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="container idicator_container">
-                <ol class="carousel-indicators">
-                    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-                    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-                    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-                </ol>
-            </div>
-        </div>
-    </section>
-    <!-- end slider section -->
-</div>
-<style>
-    .collapse {
-        visibility: visible !important;
-    }
-</style>
+    </div>
+</header>

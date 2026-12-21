@@ -6,24 +6,15 @@
 @section('title', 'Door Security Services | TRK Protectors UK')
 
 @section('meta_description', 'Protect your premises with TRK Protectors’ professional door security services. Our UK-based, SIA-licensed door supervisors manage access control, entry screening, and crowd safety for clubs, offices, events, and commercial properties.')
-<style>
-  .hero_area {
-  min-height: 60vh!important;
-}
-</style>
-<section class="sponsors-section py-5">
-  <div class="container text-center">
-    <!-- Title -->
-    <div class="heading_container heading_center">
-        <h2>
-          Door  Security
-        </h2>
-        <h5>Security - January 7, 2026</h5>
-       
-      </div>
-  </div>
-</section>
-<div class="container my-5">
+@include('layouts.page-banner', [
+    'title' => 'Door security',
+    'lead' => 'Licensed door supervisors for controlled entry, crowd safety, and a calm venue.',
+    'image' => asset('front-theme/images/trk-door-supervisor-security-banner.jpg') . '?v=faces2',
+    'alt' => 'Door supervisor standing at a venue entrance at night',
+    'crumb' => 'Door security',
+])
+<div class="container page-section">
+<div class="article-wrap">
 
     <div class="row">
             <div class="col-12">
@@ -123,7 +114,7 @@
     </div>
   </div>
 </section>
-
+</div>
 </div>
 
 <script>

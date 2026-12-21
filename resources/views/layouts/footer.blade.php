@@ -1,111 +1,63 @@
-<section class="info_section ">
+<footer class="site-footer">
     <div class="container">
-      <div class="row">
-        <div class="col-md-3">
-          <div class="info_logo">
-            <a class="navbar-brand" href="index.html">
-              <span class="footer_logo">
-                <img src="{{ asset('front-theme/images/main_logo.png') }}" alt="" style="width:120px;height:120px;">
-              </span>
-              <span>
-                {{env('APP_NAME')}}
-              </span>
-            </a>
-            <p>
-                Your Saftey
-                Our Responsibility
-            </p>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="info_links">
-            <h5>
-              Important Links
-            </h5>
-            <ul>
-              <li>
-                <a href="{{ route('about')}}">
-                 About Us
+        <div class="footer-grid">
+            <div>
+                <a class="footer-brand" href="{{ route('home') }}">
+                    <img src="{{ asset('front-theme/images/main_logo.png') }}" alt="{{ config('app.name') }}">
+                    <strong>{{ config('app.name') }}</strong>
                 </a>
-              </li>
-              <li>
-                <a href="{{ route('services')}}">
-                  Our Services
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('contact')}}">
-                  Contact Us
-                </a>
-              </li>
-              <li>
-                <a href="{{ route('blog')}}">
-                  Blog
-                </a>
-              </li>
-
-              <li>
-                <a href="{{ route('apply')}}">
-                  Apply
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="info_info">
-            <h5>
-              Reach Out Us
-            </h5>
-          </div>
-          <div class="info_contact">
-            <a href="" class="">
-              <i class="fa fa-map-marker" aria-hidden="true"></i>
-              <span>
-                Join Us, We are here 24/7
-              </span>
-            </a>
-            <a href="tel:{{env('COMPANY_PHONE')}}" class="">
-              <i class="fa fa-phone" aria-hidden="true"></i>
-              <span>
-                {{env('COMPANY_PHONE')}}
-              </span>
-            </a>
-            <a href="mailto:{{env('COMPANY_EMAIL')}}" class="">
-              <i class="fa fa-envelope" aria-hidden="true"></i>
-              <span>
-                {{env('COMPANY_EMAIL')}}
-              </span>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="info_form ">
-            <h5>
-              Social Links
-            </h5>
-            <!-- <form action="#">
-              <input type="email" placeholder="Enter your email">
-              <button>
-                Subscribe
-              </button>
-            </form> -->
-            <div class="social_box">
-              <a href="{{env('COMPANY_FACEBOOK')}}" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page">
-                <i class="fa fa-facebook" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-twitter" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-youtube" aria-hidden="true"></i>
-              </a>
-              <a href="">
-                <i class="fa fa-instagram" aria-hidden="true"></i>
-              </a>
+                <p>Your safety, our responsibility. Professional, SIA-licensed security for businesses across the UK.</p>
             </div>
-          </div>
+            <div>
+                <h2>Company</h2>
+                <ul>
+                    <li><a href="{{ route('about') }}">About us</a></li>
+                    <li><a href="{{ route('services') }}">Services</a></li>
+                    <li><a href="{{ route('reviews') }}">Reviews</a></li>
+                    <li><a href="{{ route('blog') }}">Blog</a></li>
+                    <li><a href="{{ route('security_agency_recruitment_form.create') }}">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Services</h2>
+                <ul>
+                    <li><a href="{{ route('reception-security-detail') }}">Reception</a></li>
+                    <li><a href="{{ route('site-security-detail') }}">Construction site</a></li>
+                    <li><a href="{{ route('door-security-detail') }}">Door supervisor</a></li>
+                    <li><a href="{{ route('events-security-detail') }}">Event security</a></li>
+                    <li><a href="{{ route('mobile-patrolling-security-detail') }}">Mobile patrolling</a></li>
+                    <li><a href="{{ route('shopping-malls-security-detail') }}">Shopping malls</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h2>Contact</h2>
+                @php
+                    $companyPhone = config('app.company.phone') ?: '+44 7404 989621';
+                    $companyEmail = config('app.company.email') ?: 'admin@trkprotectors.com';
+                @endphp
+                <a href="tel:{{ $companyPhone }}">
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                    <span>{{ $companyPhone }}</span>
+                </a>
+                <a href="mailto:{{ $companyEmail }}">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                    <span>{{ $companyEmail }}</span>
+                </a>
+                <a href="{{ route('contact') }}">
+                    <i class="fa fa-clock-o" aria-hidden="true"></i>
+                    <span>Available 24/7</span>
+                </a>
+                <div class="socials" aria-label="Social links">
+                    <a href="{{ env('COMPANY_FACEBOOK') }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa fa-youtube" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+                </div>
+            </div>
         </div>
-      </div>
+        <div class="footer-base">
+            <span>&copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.</span>
+            <span>United Kingdom</span>
+        </div>
     </div>
-  </section>
+</footer>

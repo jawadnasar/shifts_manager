@@ -1,148 +1,72 @@
 @extends('layouts.app')
 
-@section('content')
-
 @section('title', 'Our Security Services | TRK Protectors UK')
+@section('meta_description', 'Discover professional security services from TRK Protectors, including event security, door supervision, mobile patrols, shopping mall security, reception security, and construction site protection. Trusted, SIA-licensed security solutions tailored for businesses across the UK.')
 
-@section('meta_description', 'Discover professional security services from TRK Protectors, including event security,
-    door supervision, mobile patrols, shopping mall security, reception security, and construction site protection. Trusted,
-    SIA-licensed security solutions tailored for businesses across the UK.')
+@section('content')
+@include('layouts.page-banner', [
+    'title' => 'Our services',
+    'lead' => 'A full range of professional security services, tailored to the protection your site actually needs.',
+    'image' => asset('front-theme/images/trk-security-services-team.jpg') . '?v=faces2',
+    'alt' => 'Team of professional security officers in a modern commercial lobby',
+    'crumb' => 'Services',
+])
 
-    <style>
-        .hero_area {
-            min-height: 60vh !important;
-        }
-    </style>
-    <section class="sponsors-section py-5">
-        <div class="container text-center">
-            <!-- Title -->
-            <div class="heading_container heading_center">
-                <h2>
-                    Our Services
-                </h2>
-                <p>
-                    TRK Protectors offers a comprehensive range of top-notch security services, tailored to meet diverse
-                    protection needs:
-                </p>
+<section class="page-section">
+    <div class="container">
+        <article class="service-row reveal-on-scroll">
+            <img src="{{ asset('front-theme/images/trk-reception-security-officer.jpg') }}?v=faces2" alt="Reception security officer at a modern office front desk">
+            <div>
+                <h2>Reception</h2>
+                <p>Reception security is the first line of defence for your premises. Our team manages visitor access, screens entrants, and keeps visitor logs while holding a welcoming presence. Entry points are monitored and incidents are met with a rapid response.</p>
+                <a class="btn-ink" href="{{ route('reception-security-detail') }}">Learn more</a>
             </div>
-        </div>
-    </section>
-    <div class="container my-5">
-        <div class="row align-items-center mb-3 sing_service_row">
-            <div class="col-md-3">
-                <img src="{{ asset('front-theme/images/concierge.png') }}?v={{env('APP_VERSION')}}" alt="Reception" class="img-fluid rounded">
-            </div>
-            <div class="col-md-9">
-                <h2 class="mb-3 blog_category_title">Reception</h2>
-                <p>
-                    At TRK Protectors, our Reception Security service provides the first line of defense for your premises,
-                    ensuring a safe and professional environment. Our team manages visitor access, screens entrants, and
-                    maintains efficient visitor logs while upholding a welcoming presence. We offer expert monitoring of
-                    entry points and rapid response to any security incidents. With a visible and professional approach, we
-                    deter unauthorized access and promote peace of mind. Trust TRK Protectors to keep your front-of-house
-                    secure, allowing your business to operate confidently.
-                </p>
-                <div class="mt-3">
-                    <a href="{{ route('reception-security-detail') }}" class="btn btn-custom btn-lg">Learn More</a>
-                </div>
-            </div>
-        </div>
+        </article>
 
-        <div class="row align-items-center mb-3 sing_service_row">
-            <div class="col-md-3">
-                <img src="{{ asset('front-theme/images/site_security.png') }}?v={{env('APP_VERSION')}}" alt="Reception" class="img-fluid rounded">
+        <article class="service-row reveal-on-scroll">
+            <img src="{{ asset('front-theme/images/trk-construction-site-security-officer.jpg') }}?v=faces2" alt="Construction site security officer at a UK building site">
+            <div>
+                <h2>Construction Site</h2>
+                <p>Construction site security protects projects from theft, vandalism, and unauthorised access. Officers monitor the site, support health and safety compliance, and carry out access control, perimeter checks, and incident response.</p>
+                <a class="btn-ink" href="{{ route('site-security-detail') }}">Learn more</a>
             </div>
-            <div class="col-md-9">
-                <h2 class="mb-3 blog_category_title">Construction Site</h2>
-                <p>
-                    We provide comprehensive Construction Site Security to protect your projects from theft, vandalism, and
-                    unauthorized access. Our trained security professionals monitor the site around the clock, ensuring
-                    compliance with health and safety regulations. We implement access control, perimeter checks, and rapid
-                    incident response to maintain a secure environment. With a visible and proactive presence, we deter
-                    trespassers and safeguard your equipment and materials. You can trust us to keep your construction site
-                    safe, allowing your team to focus on completing projects efficiently. </p>
-                <div class="mt-3">
-                    <a href="{{ route('site-security-detail') }}" class="btn btn-custom btn-lg">Learn More</a>
-                </div>
-            </div>
-        </div>
+        </article>
 
-        <div class="row align-items-center mb-3 sing_service_row">
-            <div class="col-md-3">
-                <img src="{{ asset('front-theme/images/door_supervisor.png') }}?v={{env('APP_VERSION')}}" alt="Reception" class="img-fluid rounded">
+        <article class="service-row reveal-on-scroll">
+            <img src="{{ asset('front-theme/images/trk-door-supervisor-security.jpg') }}?v=faces2" alt="Door supervisor at a venue entrance">
+            <div>
+                <h2>Door Security</h2>
+                <p>Door security keeps entry points controlled. Officers monitor entrances, verify identities, and manage access efficiently, with a visible presence that deters unauthorised entry and protects staff, visitors, and property.</p>
+                <a class="btn-ink" href="{{ route('door-security-detail') }}">Learn more</a>
             </div>
-            <div class="col-md-9">
-                <h2 class="mb-3 blog_category_title">Door Security</h2>
-                <p>
-                    We provide professional Door Security to ensure that your premises remain safe and controlled at all
-                    entry points. Our trained security personnel monitor entrances, verify identities, and manage access
-                    efficiently. We are prepared to respond quickly to any suspicious activity or security breaches. With a
-                    strong and visible presence, we deter unauthorized entry and protect your staff, visitors, and property.
-                    You can rely on us to maintain a secure environment, giving you peace of mind at all times. </p>
-                <div class="mt-3">
-                    <a href="{{ route('door-security-detail') }}" class="btn btn-custom btn-lg">Learn More</a>
-                </div>
-            </div>
-        </div>
+        </article>
 
-        <div class="row align-items-center mb-3 sing_service_row">
-            <div class="col-md-3">
-                <img src="{{ asset('front-theme/images/event_security.png') }}?v={{env('APP_VERSION')}}" alt="Reception" class="img-fluid rounded">
+        <article class="service-row reveal-on-scroll">
+            <img src="{{ asset('front-theme/images/trk-event-security-officer.jpg') }}?v=faces2" alt="Event security officer at an evening event">
+            <div>
+                <h2>Events Security</h2>
+                <p>Event security covers crowd control, access points, and emergency situations. The team monitors risk and responds quickly so guests stay safe and the occasion can run as planned.</p>
+                <a class="btn-ink" href="{{ route('events-security-detail') }}">Learn more</a>
             </div>
-            <div class="col-md-9">
-                <h2 class="mb-3 blog_category_title">Events Security</h2>
-                <p>
-                    We provide comprehensive Events Security to ensure your gatherings are safe, smooth, and enjoyable for
-                    everyone. Our trained security team manages crowd control, access points, and emergency situations with
-                    professionalism and efficiency. We monitor for potential risks and respond quickly to any incidents to
-                    maintain a secure environment. With a visible and proactive presence, we help prevent disruptions and
-                    keep guests safe. You can trust us to handle every aspect of event security, letting you focus on
-                    hosting a successful occasion. </p>
-                <div class="mt-3">
-                    <a href="{{ route('events-security-detail') }}" class="btn btn-custom btn-lg">Learn More</a>
-                </div>
-            </div>
-        </div>
+        </article>
 
-        <div class="row align-items-center mb-3 sing_service_row">
-            <div class="col-md-3">
-                <img src="{{ asset('front-theme/images/mobile_patrolling.png') }}?v={{env('APP_VERSION')}}" alt="Reception"
-                    class="img-fluid rounded">
+        <article class="service-row reveal-on-scroll">
+            <img src="{{ asset('front-theme/images/trk-mobile-patrol-security-officer.jpg') }}?v=faces2" alt="Mobile patrol security officer beside a patrol vehicle">
+            <div>
+                <h2>Mobile Patrolling</h2>
+                <p>Mobile patrols keep property secure across one location or several. Officers complete regular checks, watch for suspicious activity, and respond quickly from the perimeter to the interior.</p>
+                <a class="btn-ink" href="{{ route('mobile-patrolling-security-detail') }}">Learn more</a>
             </div>
-            <div class="col-md-9">
-                <h2 class="mb-3 blog_category_title">Mobile Patrolling</h2>
-                <p>
-                    We provide Mobile Patrolling services to keep your property secure across multiple locations with
-                    regular, professional checks. Our security team conducts thorough patrols, monitors for suspicious
-                    activity, and responds quickly to any incidents. We ensure that all areas are covered, from perimeter
-                    checks to interior monitoring, maintaining a safe environment. With a visible presence and rapid
-                    response, we deter crime and enhance peace of mind. You can rely on us to protect your assets, allowing
-                    you to focus on your business without security concerns. </p>
-                <div class="mt-3">
-                    <a href="{{ route('mobile-patrolling-security-detail') }}" class="btn btn-custom btn-lg">Learn More</a>
-                </div>
-            </div>
-        </div>
+        </article>
 
-
-
-        <div class="row align-items-center mb-3 sing_service_row">
-            <div class="col-md-3">
-                <img src="{{ asset('front-theme/images/mall_security.png') }}?v={{env('APP_VERSION')}}" alt="Reception" class="img-fluid rounded">
+        <article class="service-row reveal-on-scroll">
+            <img src="{{ asset('front-theme/images/trk-shopping-mall-security-officer.jpg') }}?v=faces2" alt="Shopping mall security officer in a shopping centre">
+            <div>
+                <h2>Shopping Malls</h2>
+                <p>Shopping mall security keeps a safe, welcoming environment for shoppers, retailers, and staff. Officers monitor entrances, patrol common areas, manage crowds, and help prevent theft and anti-social behaviour.</p>
+                <a class="btn-ink" href="{{ route('shopping-malls-security-detail') }}">Learn more</a>
             </div>
-            <div class="col-md-9">
-                <h2 class="mb-3 blog_category_title">Shopping Malls</h2>
-                <p>
-                    We provide professional Shopping Mall Security to ensure a safe and welcoming environment for shoppers,
-                    retailers, and staff. Our trained security personnel monitor entrances, patrol common areas, and manage
-                    crowd control effectively. We respond quickly to incidents, handle emergencies with confidence, and help
-                    prevent theft and anti-social behavior. With a strong and visible presence, we create a secure
-                    atmosphere that enhances customer experience. You can rely on us to protect your shopping centre while
-                    maintaining a friendly and professional approach. </p>
-                <div class="mt-3">
-                    <a href="{{ route('shopping-malls-security-detail') }}" class="btn btn-custom btn-lg">Learn More</a>
-                </div>
-            </div>
-        </div>
+        </article>
     </div>
+</section>
 @endsection

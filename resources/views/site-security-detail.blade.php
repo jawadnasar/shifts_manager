@@ -6,24 +6,15 @@
 @section('title', 'Site Security Services | TRK Protectors UK')
 
 @section('meta_description', 'Ensure the safety of your construction sites, commercial properties, and industrial locations with TRK Protectors. Our UK-based, SIA-licensed site security team provides reliable mobile patrols, access control, and 24/7 protection tailored to your site’s needs.')
-<style>
-  .hero_area {
-  min-height: 60vh!important;
-}
-</style>
-<section class="sponsors-section py-5">
-  <div class="container text-center">
-    <!-- Title -->
-    <div class="heading_container heading_center">
-        <h2>
-         Construction Site
-        </h2>
-        <h5>Security - January 7, 2026</h5>
-       
-      </div>
-  </div>
-</section>
-<div class="container my-5">
+@include('layouts.page-banner', [
+    'title' => 'Construction site security',
+    'lead' => 'Protect equipment, materials, and the people working the site.',
+    'image' => asset('front-theme/images/trk-construction-site-security-banner.jpg') . '?v=faces2',
+    'alt' => 'Construction site security officer wearing a hard hat at a UK site gate',
+    'crumb' => 'Construction site',
+])
+<div class="container page-section">
+<div class="article-wrap">
 
 <div class="row">
     <div class="col-12">
@@ -127,7 +118,7 @@
     </div>
   </div>
 </section>
-
+</div>
 </div>
 
 <script>

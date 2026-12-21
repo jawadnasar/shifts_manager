@@ -7,24 +7,36 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="{{ asset('front-theme/css/bootstrap.css') }}" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+        <link href="{{ asset('front-theme/css/font-awesome.min.css') }}" rel="stylesheet" />
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <link href="{{ asset('front-theme/css/redesign.css') }}?v=nav2" rel="stylesheet" />
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
+    <body class="site-body auth-body auth-page">
+        @include('layouts.header')
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+        <div class="auth-shell">
+            <aside class="auth-aside">
+                <p class="eyebrow">{{ config('app.name') }}</p>
+                <h1>Secure access for the team.</h1>
+                <p>Sign in to manage operations. The public site stays available for clients, reviews, and careers.</p>
+            </aside>
+            <div class="auth-main">
+                <a class="auth-brand" href="{{ route('home') }}">
+                    <img src="{{ asset('front-theme/images/main_logo.png') }}" alt="{{ config('app.name') }}">
+                    <strong>{{ config('app.name') }}</strong>
+                </a>
+                <div class="auth-card">
+                    {{ $slot }}
+                </div>
             </div>
         </div>
+
+        @include('layouts.footer')
+        <script src="{{ asset('front-theme/js/custom.js') }}"></script>
     </body>
 </html>

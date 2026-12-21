@@ -35,12 +35,15 @@
             display: block;
         }
     </style>
-    <!-- Hero Section -->
-    <section class="blog-hero">
-        <h1>{{ $blog->title }}</h1>
-    </section>
+    @include('layouts.page-banner', [
+        'title' => $blog->title,
+        'lead' => $blog->subtitle,
+        'image' => asset('front-theme/images/trk-security-operations-briefing.jpg') . '?v=faces2',
+        'alt' => 'Security officer taking notes during an operations briefing',
+        'crumb' => 'Blog',
+    ])
 
-    <div class="container mb-5">
+    <div class="container page-section">
         <div class="row">
             <!-- Blog Content -->
             <div class="col-lg-8">

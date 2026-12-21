@@ -6,24 +6,15 @@
 @section('title', 'Reception Security Services | TRK Protectors UK')
 
 @section('meta_description', 'Ensure professional front-desk protection with TRK Protectors’ reception security services. Our UK-based, SIA-licensed security team manages access control, visitor screening, and safety protocols to safeguard offices, hotels, and commercial properties.')
-<style>
-  .hero_area {
-  min-height: 60vh!important;
-}
-</style>
-<section class="sponsors-section py-5">
-  <div class="container text-center">
-    <!-- Title -->
-    <div class="heading_container heading_center">
-        <h2>
-          Reception
-        </h2>
-        <h5>Security - January 7, 2026</h5>
-       
-      </div>
-  </div>
-</section>
-<div class="container my-5">
+@include('layouts.page-banner', [
+    'title' => 'Reception security',
+    'lead' => 'A warm welcome with a watchful eye on every person who comes through the door.',
+    'image' => asset('front-theme/images/trk-reception-security-banner.jpg') . '?v=faces2',
+    'alt' => 'Reception security officer at a modern office front desk',
+    'crumb' => 'Reception',
+])
+<div class="container page-section">
+<div class="article-wrap">
 
     <div class="row">
             <div class="col-12">
@@ -132,7 +123,7 @@
     </div>
   </div>
 </section>
-
+</div>
 </div>
 
 <script>

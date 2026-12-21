@@ -8,12 +8,15 @@
 
 <link href="{{ asset('front-theme/css/blog.css') }}" rel="stylesheet" />
 
-<!-- Hero Section -->
-<section class="blog-hero">
-    <h1>Our Insights & Updates</h1>
-</section>
+@include('layouts.page-banner', [
+    'title' => 'Insights & updates',
+    'lead' => 'Expert articles, industry updates, and security notes from our UK team.',
+    'image' => asset('front-theme/images/trk-security-operations-briefing.jpg') . '?v=faces2',
+    'alt' => 'Security officer taking notes during an operations briefing',
+    'crumb' => 'Blog',
+])
 
-<div class="container mb-5">
+<div class="container page-section">
     <div class="row">
         <!-- Blog Posts -->
         <div class="col-lg-8">

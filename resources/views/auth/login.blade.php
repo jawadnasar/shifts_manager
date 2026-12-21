@@ -1,15 +1,6 @@
-<style>
-    .text-gray-500 {
-        display: none!important;
-    }
-</style>
 <x-guest-layout>
-    <!-- Logo -->
-    <div class="text-center mb-6">
-        
-        <img src="{{ asset('front-theme/images/main_logo.png') }}" alt="Logo" class="mx-auto w-24 h-24" style="width:120px;height:120px;">
-
-    </div>
+    <h2 class="mb-4" style="font-family:Outfit,sans-serif;font-size:28px;margin-bottom:8px;">Log in</h2>
+    <p style="color:#5d6876;margin-bottom:20px;">Use your account email and password.</p>
 
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />

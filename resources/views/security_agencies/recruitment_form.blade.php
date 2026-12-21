@@ -8,31 +8,19 @@
     $today = \Carbon\Carbon::now()->toDateString();
 @endphp
 
-<style>
-    .hero_area {
-        min-height: 60vh !important;
-    }
-</style>
+@include('layouts.page-banner', [
+    'title' => 'Careers',
+    'lead' => 'Apply to join TRK Protectors. Complete the recruitment form below.',
+    'image' => asset('front-theme/images/trk-security-careers-officer.jpg') . '?v=faces2',
+    'alt' => 'Security officer ready for a shift outside a UK workplace',
+    'crumb' => 'Careers',
+])
 
 <section id='form_errors'>
 
 </section>
-<section class="sponsors-section py-5">
-    <div class="container text-center">
-        <!-- Title -->
-        <div class="heading_container heading_center">
-            <h2>
-                Apply
-            </h2>
-            <p>
-                Apply here by filling the below form
-            </p>
-        </div>
-    </div>
-</section>
-
-<section class="about_section layout_padding">
-    <div class="container">
+<section class="page-section">
+    <div class="container form-shell">
         <div class="row">
             <div class="col-12 mb-5">
 

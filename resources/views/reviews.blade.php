@@ -7,7 +7,15 @@
     'Read and submit reviews for TRK Protectors security services. Filter customer reviews by
     star rating and see the most relevant feedback first.')
 
-    <div class="container-fluid mt-4 mb-5 px-4" id="reviews_section">
+    @include('layouts.page-banner', [
+        'title' => 'Customer reviews',
+        'lead' => 'See what clients say, filter by rating, and leave your own experience.',
+        'image' => asset('front-theme/images/trk-security-supervisor-client-review.jpg') . '?v=faces2',
+        'alt' => 'Security supervisor reviewing a client site on a tablet',
+        'crumb' => 'Reviews',
+    ])
+
+    <div class="container page-section" id="reviews_section">
         <div class="row gx-4">
             <aside class="col-lg-4 col-md-5 mb-4" id="reviewsSidebar">
                 <div class="card sticky-top" style="top:80px">

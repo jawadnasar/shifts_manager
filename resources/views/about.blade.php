@@ -1,95 +1,82 @@
 @extends('layouts.app')
 
-@section('content')
-
 @section('title', 'About TRK Protectors | Trusted UK Security Specialists')
 @section('meta_description', 'Learn more about TRK Protectors, a trusted UK-based security company committed to delivering professional event security, door supervision, mobile patrols, site protection, and corporate security services. Our trained and SIA-licensed team ensures safety, reliability, and excellence across the UK.')
-<style>
-  .hero_area {
-  min-height: 60vh!important;
-}
-</style>
-<section class="sponsors-section py-5">
-  <div class="container text-center">
-    <!-- Title -->
-    <div class="heading_container heading_center">
-        <h2>
-          About Us
-        </h2>
-        <p class="text-left">
-        Welcome to {{env('COMPANY_NAME')}}!
-        <br>
-        At {{env('COMPANY_NAME')}}, we take pride in being a premier private security company serving the UK. With a steadfast commitment to excellence and an unwavering focus on safeguarding your peace of mind, we are dedicated to providing top-notch security solutions tailored to meet your specific needs.
-        <br>
-       <b>Our Mission:</b><br>
-        To be the trusted protectors of your safety, assets, and reputation. We strive to deliver uncompromising security services, ensuring you can focus on what matters most, while we handle the rest.
-        <br>
-        Why Choose {{env('COMPANY_NAME')}}?
-        <br>
-       <b>Expertise:</b> Our team comprises highly skilled and licensed security professionals with extensive experience in the field. We continuously invest in training and development to stay ahead of emerging security challenges.
-        Comprehensive Solutions: Whether you need security for your business, event, or personal safety, we have a range of tailored solutions to address your unique requirements.
-       <br><b> Reliability:</b><br> We understand the importance of dependability in the security industry. You can trust us to be vigilant, proactive, and responsive, providing the highest level of protection.
-        Client-Centric Approach: We prioritize building strong partnerships with our clients, understanding their needs, and delivering personalized solutions that exceed expectations.
-        <br><b>Our Services:</b><br>
-        
-       <b>Manned Security: </b><br>Trained security personnel who are vigilant and prepared to handle any situation with professionalism.
-        <br><b>Event Security: </b><br>Ensuring the safety and smooth execution of your events, from small gatherings to large-scale functions.
-      <br><b>CCTV Surveillance:</b><br> State-of-the-art CCTV systems to monitor and deter potential threats.
-        Key Holding and Alarm Response: 24/7 support to protect your premises and respond promptly to any alarms.
-        Personal Protection: Discreet and reliable protection for individuals and families, providing peace of mind wherever you go.
-        <br>
-        Let's Protect Together:
-        <br>
-        At {{env('COMPANY_NAME')}}, we believe that safety is a collective effort. As your dedicated security partner, we are committed to your well-being and the security of what you hold dear. Together, we can create a safer environment for you and your business.
 
-        Contact us today for a consultation and let's design a security strategy that fits your needs perfectly.
+@section('content')
+@include('layouts.page-banner', [
+    'title' => 'About us',
+    'lead' => 'A UK private security company built around reliability, licensed officers, and a client-first brief.',
+    'image' => asset('front-theme/images/trk-about-uk-security-officer.jpg') . '?v=faces2',
+    'alt' => 'Black male security officer outside a UK office building at dusk',
+    'crumb' => 'About',
+])
 
-        Your safety is our priority.
-        </p>
-      </div>
-  </div>
-</section>
-<section class="welcome-section py-5">
+<section class="page-section">
     <div class="container">
-        <div class="row align-items-center">
-        <!-- Image Column -->
-        <div class="col-md-6">
-            <div class="image-box text-center">
-            <img src="{{ asset('front-theme/images/trk_guard.png') }}" class="img-fluid" alt="TRK Protector Guard">
-            <!-- <div class="logo-overlay">
-                <img src="images/trk-logo.png" alt="TRK Logo" class="logo img-fluid">
-            </div> -->
+        <div class="split">
+            <div class="prose-narrow" style="margin:0;">
+                <p class="eyebrow">Who we are</p>
+                <h2>Welcome to {{ config('app.company.name') ?: config('app.name') }}</h2>
+                <p>At {{ config('app.company.name') ?: config('app.name') }}, we take pride in being a premier private security company serving the UK. We provide security solutions tailored to the site, the people, and the hours that matter.</p>
+                <h3>Our mission</h3>
+                <p>To be the trusted protectors of your safety, assets, and reputation. We deliver uncompromising security so you can focus on what matters most.</p>
+                <h3>Why choose {{ config('app.company.name') ?: config('app.name') }}?</h3>
+                <p><strong>Expertise.</strong> Our team comprises licensed security professionals with practical experience. We invest in training so the standard stays current.</p>
+                <p><strong>Comprehensive solutions.</strong> Whether you need cover for a business, an event, or a personal requirement, the plan is built around that brief.</p>
+                <p><strong>Reliability.</strong> You can expect vigilance, a proactive approach, and a response when something changes on site.</p>
+                <p><strong>Client-centric approach.</strong> We build the assignment around the client’s operation, not a generic template.</p>
+            </div>
+            <div class="split__media">
+                <img src="{{ asset('front-theme/images/trk-protectors-security-officer-lobby.jpg') }}?v=faces2" alt="TRK Protectors security officer in a modern UK office lobby">
             </div>
         </div>
+    </div>
+</section>
 
-        <!-- Text Column -->
-        <div class="col-md-6">
-            <div class="text-box">
-            <div class="heading_container ">
-              <h2>
-                Safeguarding your world with unwavering security expertise?
-              </h2>
+<section class="section band">
+    <div class="container">
+        <div class="section-head center">
+            <p class="eyebrow">What we cover</p>
+            <h2>Services that sit behind the brief</h2>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <i class="fa fa-user" aria-hidden="true"></i>
+                <h3>Manned security</h3>
+                <p>Trained officers who stay alert and handle situations with professionalism.</p>
+            </article>
+            <article class="feature-card">
+                <i class="fa fa-ticket" aria-hidden="true"></i>
+                <h3>Event security</h3>
+                <p>Safe, smooth events, from smaller gatherings to larger functions.</p>
+            </article>
+            <article class="feature-card">
+                <i class="fa fa-video-camera" aria-hidden="true"></i>
+                <h3>CCTV surveillance</h3>
+                <p>Monitoring that helps deter threats and supports a clear picture of the site.</p>
+            </article>
+            <article class="feature-card">
+                <i class="fa fa-key" aria-hidden="true"></i>
+                <h3>Key holding &amp; alarm response</h3>
+                <p>Support when an alarm sounds and the premises need a prompt attendance.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2>Safeguarding your world with security expertise</h2>
+                <p>Get in touch and let’s design a security strategy that fits the way you operate.</p>
             </div>
-            <p>
-            Get in touch and experience the peace of mind with TRK's Protectors top-notch security solutions.
-            </p>
-          <div class="btn-box">
-            <a href="{{ route('contact')}}" class="mb-2 btn-2">
-              Get In Touch
-            </a>
-            <a href="{{ route('services')}}" class="mb-2 btn-2">
-              Learn More
-            </a>
-          </div>
-          
-        </div>
-        </div>
+            <div class="hero-actions">
+                <a class="btn-gold" href="{{ route('contact') }}">Get in touch</a>
+                <a class="btn-ghost" href="{{ route('services') }}">Learn more</a>
+            </div>
         </div>
     </div>
-    </div>
-    </section>
-
-  <!-- end about section -->
-
-  <!-- end team section -->
-  @endsection
+</section>
+@endsection

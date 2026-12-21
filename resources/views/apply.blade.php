@@ -5,26 +5,15 @@
 @section('title', 'Careers at TRK Protectors | Join Our Professional Security Team')
 
 @section('meta_description', 'Apply for security jobs at TRK Protectors, a leading UK-based security company. Join our SIA-licensed team for roles in event security, door supervision, mobile patrols, reception security, and site protection. Start your career with a trusted UK security provider today.')
-<style>
-    .hero_area {
-        min-height: 60vh !important;
-    }
-</style>
-<section class="sponsors-section py-5">
-    <div class="container text-center">
-        <!-- Title -->
-        <div class="heading_container heading_center">
-            <h2>
-                Apply
-            </h2>
-            <p>
-                Apply here by filling the below form
-            </p>
-        </div>
-    </div>
-</section>
-<section class="layout_padding">
-    <div class="container">
+@include('layouts.page-banner', [
+    'title' => 'Apply',
+    'lead' => 'Join the team. Complete the form below and we will be in touch.',
+    'image' => asset('front-theme/images/trk-security-careers-officer.jpg') . '?v=faces2',
+    'alt' => 'Security officer ready for a shift outside a UK workplace',
+    'crumb' => 'Apply',
+])
+<section class="page-section">
+    <div class="container form-shell">
         <div class="row">
             <div class="col-12 mb-5">
                 <form id="applyForm" enctype="multipart/form-data">

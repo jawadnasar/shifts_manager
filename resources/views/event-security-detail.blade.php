@@ -6,24 +6,15 @@
 @section('title', 'Event Security Services | TRK Protectors UK')
 
 @section('meta_description', 'Ensure safe and successful events with TRK Protectors’ professional event security services across the UK. Our SIA-licensed team provides crowd management, access control, and 24/7 protection for concerts, corporate events, private parties, and public gatherings.')
-<style>
-  .hero_area {
-  min-height: 60vh!important;
-}
-</style>
-<section class="sponsors-section py-5">
-  <div class="container text-center">
-    <!-- Title -->
-    <div class="heading_container heading_center">
-        <h2>
-          Events  Security
-        </h2>
-        <h5>Security - January 7, 2026</h5>
-       
-      </div>
-  </div>
-</section>
-<div class="container my-5">
+@include('layouts.page-banner', [
+    'title' => 'Event security',
+    'lead' => 'Crowd management and access control so the event can run as planned.',
+    'image' => asset('front-theme/images/trk-event-security-banner.jpg') . '?v=faces2',
+    'alt' => 'Event security officer managing an evening event entrance',
+    'crumb' => 'Events',
+])
+<div class="container page-section">
+<div class="article-wrap">
 
     <div class="row">
             <div class="col-12">
@@ -119,7 +110,7 @@
     </div>
   </div>
 </section>
-
+</div>
 </div>
 
 <script>

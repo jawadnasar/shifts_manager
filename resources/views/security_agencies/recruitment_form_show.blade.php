@@ -3,24 +3,13 @@
 @section('content')
 
 @section('title', 'Recruitment') <!-- Set the title for this page -->
-<style>
-    .hero_area {
-        min-height: 60vh !important;
-    }
-</style>
-<section class="sponsors-section py-5">
-    <div class="container text-center">
-        <!-- Title -->
-        <div class="heading_container heading_center">
-            <h2>
-                Apply
-            </h2>
-            <p>
-                Apply here by filling the below form
-            </p>
-        </div>
-    </div>
-</section>
+@include('layouts.page-banner', [
+    'title' => 'Recruitment',
+    'lead' => 'Your application details.',
+    'image' => asset('front-theme/images/trk-security-careers-officer.jpg') . '?v=faces2',
+    'alt' => 'Security officer ready for a shift outside a UK workplace',
+    'crumb' => 'Recruitment',
+])
 
 <section class="about_section layout_padding">
     <div class="container">

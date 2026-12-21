@@ -6,23 +6,15 @@
 @section('title', 'Personal Bodyguard Services | TRK Protectors UK')
 
 @section('meta_description', 'Stay safe with TRK Protectors’ professional personal bodyguard services in the UK. Our SIA-licensed security team provides discreet, trained protection for individuals, executives, VIPs, and high-profile clients, ensuring safety at all times.')
-<style>
-  .hero_area {
-  min-height: 60vh!important;
-}
-</style>
-<section class="sponsors-section py-5">
-  <div class="container text-center">
-    <!-- Title -->
-    <div class="heading_container heading_center">
-        <h2>
-          Mobile Patrolling
-        </h2>
-        <h5>Security - January 7, 2026</h5>
-      </div>
-  </div>
-</section>
-<div class="container my-5">
+@include('layouts.page-banner', [
+    'title' => 'Mobile patrolling',
+    'lead' => 'Regular checks and a fast response across the locations you need covered.',
+    'image' => asset('front-theme/images/trk-mobile-patrol-security-banner.jpg') . '?v=faces2',
+    'alt' => 'Mobile patrol security officer beside a patrol vehicle at dusk',
+    'crumb' => 'Mobile patrolling',
+])
+<div class="container page-section">
+<div class="article-wrap">
 
     <div class="row">
             <div class="col-12">
@@ -118,7 +110,7 @@
     </div>
   </div>
 </section>
-
+</div>
 </div>
 
 <script>
