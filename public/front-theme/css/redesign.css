@@ -63,6 +63,42 @@ html {
   height: auto;
 }
 
+/* Match the wide local container even when the Vite/Tailwind stylesheet is absent. */
+.site-body .container {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .site-body .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-body .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-body .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-body .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .site-body .container {
+    max-width: 1536px;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: 12px;

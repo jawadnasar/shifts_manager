@@ -14,7 +14,7 @@
         <link href="{{ asset('front-theme/css/font-awesome.min.css') }}" rel="stylesheet" />
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-        <link href="{{ asset('front-theme/css/redesign.css') }}?v=nav2" rel="stylesheet" />
+        <link href="{{ asset('front-theme/css/redesign.css') }}?v=nav5" rel="stylesheet" />
     </head>
     <body class="site-body auth-body auth-page">
         @include('layouts.header')
