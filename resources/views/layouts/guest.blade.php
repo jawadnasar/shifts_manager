@@ -3,6 +3,16 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.documentElement.classList.add('motion-on');
+            }
+        </script>
+        <noscript>
+            <style>
+                .reveal, .reveal-on-scroll, .motion-item { opacity: 1 !important; transform: none !important; }
+            </style>
+        </noscript>
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'Laravel') }}</title>
@@ -14,7 +24,7 @@
         <link href="{{ asset('front-theme/css/font-awesome.min.css') }}" rel="stylesheet" />
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-        <link href="{{ asset('front-theme/css/redesign.css') }}?v=nav5" rel="stylesheet" />
+        <link href="{{ asset('front-theme/css/redesign.css') }}?v=env1" rel="stylesheet" />
     </head>
     <body class="site-body auth-body auth-page">
         @include('layouts.header')
@@ -37,6 +47,6 @@
         </div>
 
         @include('layouts.footer')
-        <script src="{{ asset('front-theme/js/custom.js') }}"></script>
+        <script src="{{ asset('front-theme/js/custom.js') }}?v=motion1" onerror="document.documentElement.classList.remove('motion-on')"></script>
     </body>
 </html>

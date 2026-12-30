@@ -9,8 +9,8 @@
 @include('layouts.page-banner', [
     'title' => 'Mobile patrolling',
     'lead' => 'Regular checks and a fast response across the locations you need covered.',
-    'image' => asset('front-theme/images/trk-mobile-patrol-security-banner.jpg') . '?v=faces2',
-    'alt' => 'Mobile patrol security officer beside a patrol vehicle at dusk',
+    'image' => asset('front-theme/images/trk-mobile-patrol-security-banner.jpg') . '?v=env1',
+    'alt' => 'Mobile patrol security officer beside a patrol vehicle in a daylight industrial yard',
     'crumb' => 'Mobile patrolling',
 ])
 <div class="container page-section">

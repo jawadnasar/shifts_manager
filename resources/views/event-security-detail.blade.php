@@ -9,8 +9,8 @@
 @include('layouts.page-banner', [
     'title' => 'Event security',
     'lead' => 'Crowd management and access control so the event can run as planned.',
-    'image' => asset('front-theme/images/trk-event-security-banner.jpg') . '?v=faces2',
-    'alt' => 'Event security officer managing an evening event entrance',
+    'image' => asset('front-theme/images/trk-event-security-banner.jpg') . '?v=env1',
+    'alt' => 'Event security officer managing a daytime outdoor event',
     'crumb' => 'Events',
 ])
 <div class="container page-section">

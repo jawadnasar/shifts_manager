@@ -9,8 +9,8 @@
 @include('layouts.page-banner', [
     'title' => 'Shopping mall security',
     'lead' => 'A visible, professional presence for shoppers, retailers, and staff.',
-    'image' => asset('front-theme/images/trk-shopping-mall-security-banner.jpg') . '?v=faces2',
-    'alt' => 'Shopping mall security officer in a modern shopping centre',
+    'image' => asset('front-theme/images/trk-shopping-mall-security-banner.jpg') . '?v=env1',
+    'alt' => 'Shopping mall security officer in a bright shopping centre',
     'crumb' => 'Shopping malls',
 ])
 <div class="container page-section">

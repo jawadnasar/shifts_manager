@@ -9,8 +9,8 @@
 @include('layouts.page-banner', [
     'title' => 'Reception security',
     'lead' => 'A warm welcome with a watchful eye on every person who comes through the door.',
-    'image' => asset('front-theme/images/trk-reception-security-banner.jpg') . '?v=faces2',
-    'alt' => 'Reception security officer at a modern office front desk',
+    'image' => asset('front-theme/images/trk-reception-security-banner.jpg') . '?v=env1',
+    'alt' => 'Reception security officer at a bright office front desk',
     'crumb' => 'Reception',
 ])
 <div class="container page-section">

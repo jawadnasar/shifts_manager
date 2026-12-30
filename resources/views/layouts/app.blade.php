@@ -17,6 +17,16 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('motion-on');
+        }
+    </script>
+    <noscript>
+        <style>
+            .reveal, .reveal-on-scroll, .motion-item { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="@yield('meta_description', env('APP_DESCRIPTION'))">
     <title>@yield('title', config('app.name')) | {{ env('APP_TITLE_DESCRIPTION') }}</title>
@@ -54,7 +64,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link href="{{ asset('front-theme/css/redesign.css') }}?v={{ config('app.version') }}-nav5" rel="stylesheet" />
+    <link href="{{ asset('front-theme/css/redesign.css') }}?v={{ config('app.version') }}-env1" rel="stylesheet" />
 
     <link href="{{ asset('front-theme/css/font-awesome.min.css') }}" rel="stylesheet" />
 
@@ -162,9 +172,9 @@
 
 
     <!-- <script src="{{ asset('front-theme/js/jquery-3.4.1.min.js') }}"></script> -->
-    <link href="{{ asset('front-theme/css/redesign.css') }}?v={{ config('app.version') }}-nav5" rel="stylesheet" />
+    <link href="{{ asset('front-theme/css/redesign.css') }}?v={{ config('app.version') }}-env1" rel="stylesheet" />
     <script src="{{ asset('front-theme/js/bootstrap.js') }}"></script>
-    <script src="{{ asset('front-theme/js/custom.js') }}"></script>
+    <script src="{{ asset('front-theme/js/custom.js') }}?v=motion1" onerror="document.documentElement.classList.remove('motion-on')"></script>
     <script src="{{ asset('front-theme/libs/toastr/toastr.min.js') }}"></script>
     <script src="{{ asset('front-theme/libs/swal/swal.js') }}"></script>
 

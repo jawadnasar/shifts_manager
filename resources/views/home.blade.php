@@ -55,7 +55,7 @@
         </div>
         <div class="service-grid">
             <a class="service-card reveal-on-scroll" href="{{ route('reception-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-reception-security-officer.jpg') }}?v=faces2" alt="Reception security officer at a modern office front desk">
+                <img src="{{ asset('front-theme/images/trk-reception-security-officer.jpg') }}?v=env1" alt="Reception security officer at a bright office front desk">
                 <div class="service-card__body">
                     <h3>Concierge</h3>
                     <p>Front-of-house security that welcomes visitors while keeping access under control.</p>
@@ -63,7 +63,7 @@
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('site-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-construction-site-security-officer.jpg') }}?v=faces2" alt="Construction site security officer in a hard hat at a UK building site">
+                <img src="{{ asset('front-theme/images/trk-construction-site-security-officer.jpg') }}?v=env1" alt="Construction site security officer in a hard hat at a daylight building site">
                 <div class="service-card__body">
                     <h3>Construction Site</h3>
                     <p>Protect equipment, materials, and premises from theft and unauthorised access.</p>
@@ -71,7 +71,7 @@
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('door-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-door-supervisor-security.jpg') }}?v=faces2" alt="Door supervisor in a dark uniform at a venue entrance">
+                <img src="{{ asset('front-theme/images/trk-door-supervisor-security.jpg') }}?v=env1" alt="Door supervisor at a well-lit venue entrance with guests">
                 <div class="service-card__body">
                     <h3>Door Supervisor</h3>
                     <p>Licensed door supervisors for crowd control, entry, and venue compliance.</p>
@@ -79,7 +79,7 @@
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('shopping-malls-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-shopping-mall-security-officer.jpg') }}?v=faces2" alt="Shopping mall security officer walking through a modern shopping centre">
+                <img src="{{ asset('front-theme/images/trk-shopping-mall-security-officer.jpg') }}?v=env1" alt="Shopping mall security officer walking through a bright shopping centre">
                 <div class="service-card__body">
                     <h3>Shopping Malls</h3>
                     <p>A calm, visible presence that keeps shoppers, staff, and retailers safe.</p>
@@ -87,7 +87,7 @@
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('events-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-event-security-officer.jpg') }}?v=faces2" alt="Event security officer managing a crowd at an evening event">
+                <img src="{{ asset('front-theme/images/trk-event-security-officer.jpg') }}?v=env1" alt="Event security officer managing a crowd at a daytime outdoor event">
                 <div class="service-card__body">
                     <h3>Event Security</h3>
                     <p>Crowd management, access control, and incident prevention for events of every size.</p>
@@ -95,7 +95,7 @@
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('mobile-patrolling-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-mobile-patrol-security-officer.jpg') }}?v=faces2" alt="Mobile patrol security officer beside a patrol vehicle at dusk">
+                <img src="{{ asset('front-theme/images/trk-mobile-patrol-security-officer.jpg') }}?v=env1" alt="Mobile patrol security officer beside a patrol vehicle in a daylight industrial yard">
                 <div class="service-card__body">
                     <h3>Mobile Patrolling</h3>
                     <p>Regular inspections and a rapid response across one site or several locations.</p>

@@ -9,8 +9,8 @@
 @include('layouts.page-banner', [
     'title' => 'Door security',
     'lead' => 'Licensed door supervisors for controlled entry, crowd safety, and a calm venue.',
-    'image' => asset('front-theme/images/trk-door-supervisor-security-banner.jpg') . '?v=faces2',
-    'alt' => 'Door supervisor standing at a venue entrance at night',
+    'image' => asset('front-theme/images/trk-door-supervisor-security-banner.jpg') . '?v=env1',
+    'alt' => 'Door supervisor standing at a well-lit venue entrance',
     'crumb' => 'Door security',
 ])
 <div class="container page-section">
