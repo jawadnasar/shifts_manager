@@ -178,4 +178,97 @@
             el.classList.add('is-visible');
         });
     }
+
+    var slider = document.getElementById('heroSlider');
+    if (slider) {
+        var slides = Array.prototype.slice.call(slider.querySelectorAll('[data-hero-slide]'));
+        var dots = Array.prototype.slice.call(document.querySelectorAll('[data-hero-dot]'));
+        var prev = document.querySelector('[data-hero-prev]');
+        var next = document.querySelector('[data-hero-next]');
+        var index = 0;
+        var timer = null;
+        var delay = 6500;
+
+        function show(nextIndex) {
+            index = (nextIndex + slides.length) % slides.length;
+            slides.forEach(function (slide, slideIndex) {
+                var active = slideIndex === index;
+                slide.classList.toggle('is-active', active);
+                slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+            });
+            dots.forEach(function (dot, dotIndex) {
+                var active = dotIndex === index;
+                dot.classList.toggle('is-active', active);
+                dot.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+        }
+
+        function stop() {
+            if (timer) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function start() {
+            if (reduce || slides.length < 2) return;
+            var hero = slider.closest('.home-hero');
+            if (hero && (hero.matches(':hover') || hero.contains(document.activeElement))) return;
+            stop();
+            timer = window.setInterval(function () {
+                show(index + 1);
+            }, delay);
+        }
+
+        if (prev) {
+            prev.addEventListener('click', function () {
+                show(index - 1);
+                stop();
+            });
+        }
+
+        if (next) {
+            next.addEventListener('click', function () {
+                show(index + 1);
+                stop();
+            });
+        }
+
+        dots.forEach(function (dot) {
+            dot.addEventListener('click', function () {
+                show(parseInt(dot.getAttribute('data-hero-dot'), 10));
+                stop();
+            });
+        });
+
+        var hero = slider.closest('.home-hero');
+        if (hero) {
+            hero.addEventListener('mouseenter', stop);
+            hero.addEventListener('mouseleave', start);
+            hero.addEventListener('focusin', stop);
+            hero.addEventListener('focusout', function (event) {
+                if (!hero.contains(event.relatedTarget)) start();
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            var hero = slider.closest('.home-hero');
+            if (!hero) return;
+            var tag = (event.target && event.target.tagName) ? event.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || (event.target && event.target.isContentEditable)) return;
+            if (!hero.contains(document.activeElement) && !hero.matches(':hover')) return;
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                show(index - 1);
+                stop();
+            }
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                show(index + 1);
+                stop();
+            }
+        });
+
+        start();
+    }
 })();

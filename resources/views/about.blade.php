@@ -28,7 +28,7 @@
                 <p><strong>Client-centric approach.</strong> We build the assignment around the client’s operation, not a generic template.</p>
             </div>
             <div class="split__media">
-                <img src="{{ asset('front-theme/images/trk-protectors-security-officer-lobby.jpg') }}?v=faces2" alt="TRK Protectors security officer in a modern UK office lobby">
+                <img src="{{ asset('front-theme/images/trk-protectors-security-officer-lobby.jpg') }}?v=logo2" alt="TRK Protectors security officer in a navy blazer in a modern UK office lobby">
             </div>
         </div>
     </div>
@@ -48,7 +48,7 @@
             </article>
             <article class="feature-card">
                 <i class="fa fa-ticket" aria-hidden="true"></i>
-                <h3>Event security</h3>
+                <h3>Events Teams</h3>
                 <p>Safe, smooth events, from smaller gatherings to larger functions.</p>
             </article>
             <article class="feature-card">

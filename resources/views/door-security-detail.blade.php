@@ -3,22 +3,22 @@
 
 @section('content')
 
-@section('title', 'Door Security Services | TRK Protectors UK')
+@section('title', 'Door Supervisors | TRK Protectors UK')
 
 @section('meta_description', 'Protect your premises with TRK Protectors’ professional door security services. Our UK-based, SIA-licensed door supervisors manage access control, entry screening, and crowd safety for clubs, offices, events, and commercial properties.')
 @include('layouts.page-banner', [
-    'title' => 'Door security',
+    'title' => 'Door Supervisors',
     'lead' => 'Licensed door supervisors for controlled entry, crowd safety, and a calm venue.',
-    'image' => asset('front-theme/images/trk-door-supervisor-security-banner.jpg') . '?v=env1',
+    'image' => asset('front-theme/images/trk-door-supervisor-security-banner.jpg') . '?v=logo1',
     'alt' => 'Door supervisor standing at a well-lit venue entrance',
-    'crumb' => 'Door security',
+    'crumb' => 'Door Supervisors',
 ])
 <div class="container page-section">
 <div class="article-wrap">
 
     <div class="row">
             <div class="col-12">
-                <h2 class="mb-3"><b>Securing Your World: The Power of TRK Protectors’ Door Security Solutions</b></h2>
+                <h2 class="mb-3"><b>Securing Your World: The Power of TRK Protectors’ Door Supervisors</b></h2>
                 <p>
                 In an era where security is paramount, ensuring the safety of your home or business is of utmost importance. One crucial aspect of this safety net is the protection offered by robust door security systems. When it comes to fortifying your entryways, TRK Protectors stands out as a reliable and innovative solution provider. Let’s delve into the world of door security and explore why TRK Protectors should be your top choice.
                 </p>

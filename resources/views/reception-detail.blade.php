@@ -3,15 +3,15 @@
 
 @section('content')
 
-@section('title', 'Reception Security Services | TRK Protectors UK')
+@section('title', 'Concierge Security Services | TRK Protectors UK')
 
 @section('meta_description', 'Ensure professional front-desk protection with TRK Protectors’ reception security services. Our UK-based, SIA-licensed security team manages access control, visitor screening, and safety protocols to safeguard offices, hotels, and commercial properties.')
 @include('layouts.page-banner', [
-    'title' => 'Reception security',
+    'title' => 'Concierge',
     'lead' => 'A warm welcome with a watchful eye on every person who comes through the door.',
-    'image' => asset('front-theme/images/trk-reception-security-banner.jpg') . '?v=env1',
-    'alt' => 'Reception security officer at a bright office front desk',
-    'crumb' => 'Reception',
+    'image' => asset('front-theme/images/trk-reception-security-banner.jpg') . '?v=logo1',
+    'alt' => 'Female reception security officer in a TRK uniform at a bright office front desk',
+    'crumb' => 'Concierge',
 ])
 <div class="container page-section">
 <div class="article-wrap">

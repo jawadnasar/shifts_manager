@@ -1,27 +1,107 @@
 @extends('layouts.app')
 
 @section('title', 'TRK Protectors | Professional Security Services Across the UK')
-@section('meta_description', 'TRK Protectors is a UK-based security company providing professional event security, door supervisors, mobile patrols, shopping mall security, reception security, construction site security, and tailored protection services. Reliable, trained, and trusted security solutions across the UK.')
+@section('meta_description', 'TRK Protectors is a UK-based security company providing professional Events Teams, Door Supervisors, mobile patrols, Retail Security, Concierge, construction site security, and tailored protection services. Reliable, trained, and trusted security solutions across the UK.')
 
 @section('content')
-<section class="home-hero">
-    <img class="home-hero__image" src="{{ asset('front-theme/images/hero-bg.jpg') }}" alt="Security officer in a vehicle, ready to respond">
-    <div class="home-hero__veil"></div>
-    <div class="container">
-        <p class="eyebrow reveal">United Kingdom · Professional security</p>
-        <h1 class="reveal reveal-delay-1">Protect your business <span>with expert security.</span></h1>
-        <p class="home-hero__lead reveal reveal-delay-2">
-            Dedicated, SIA-licensed teams for retail, construction, events, and commercial sites. Reliable protection, tailored to the way you operate.
-        </p>
-        <div class="hero-actions reveal reveal-delay-3">
-            <a class="btn-gold" href="{{ route('contact') }}">Request a Quote</a>
-            <a class="btn-ghost" href="{{ route('services') }}">View Services</a>
+@php
+    $heroSlides = [
+        [
+            'title' => 'Concierge',
+            'lead' => 'Front-of-house security that welcomes visitors, screens arrivals, and keeps access under control at offices, hotels, and commercial buildings.',
+            'image' => 'front-theme/images/trk-reception-security-officer.jpg',
+            'alt' => 'Female concierge security officer in a TRK uniform at a bright office front desk',
+            'href' => route('reception-security-detail'),
+            'cta' => 'View Concierge',
+            'position' => '58% 18%',
+        ],
+        [
+            'title' => 'Construction Site',
+            'lead' => 'Construction security that protects equipment, materials, and premises from theft, vandalism, and unauthorised access.',
+            'image' => 'front-theme/images/trk-construction-site-security-officer.jpg',
+            'alt' => 'Construction site security officer in a hard hat at a daylight building site',
+            'href' => route('site-security-detail'),
+            'cta' => 'View Construction Site',
+            'position' => '28% 18%',
+        ],
+        [
+            'title' => 'Door Supervisors',
+            'lead' => 'Licensed door supervisors for crowd control, identity checks, entry management, and venue compliance.',
+            'image' => 'front-theme/images/trk-door-supervisor-security.jpg',
+            'alt' => 'Door supervisor at a well-lit venue entrance with guests',
+            'href' => route('door-security-detail'),
+            'cta' => 'View Door Supervisors',
+            'position' => '32% 20%',
+        ],
+        [
+            'title' => 'Retail Security',
+            'lead' => 'A calm, visible presence that keeps shoppers, staff, and retailers safe across stores and shopping centres.',
+            'image' => 'front-theme/images/trk-shopping-mall-security-officer.jpg',
+            'alt' => 'Retail security officer walking through a bright shopping centre',
+            'href' => route('shopping-malls-security-detail'),
+            'cta' => 'View Retail Security',
+            'position' => '62% 16%',
+        ],
+        [
+            'title' => 'Events Teams',
+            'lead' => 'Crowd management, access control, and incident prevention for events of every size.',
+            'image' => 'front-theme/images/trk-event-security-officer.jpg',
+            'alt' => 'Events team officer managing a crowd at a daytime outdoor event',
+            'href' => route('events-security-detail'),
+            'cta' => 'View Events Teams',
+            'position' => '30% 18%',
+        ],
+        [
+            'title' => 'Mobile Patrolling',
+            'lead' => 'Regular inspections and a rapid response across one site or several locations, with TRK-branded patrol cover.',
+            'image' => 'front-theme/images/trk-mobile-patrol-security-officer.jpg',
+            'alt' => 'Mobile patrol security officer beside a TRK-branded patrol vehicle',
+            'href' => route('mobile-patrolling-security-detail'),
+            'cta' => 'View Mobile Patrolling',
+            'position' => '42% 30%',
+        ],
+    ];
+@endphp
+
+<section class="home-hero home-hero--slider" aria-roledescription="carousel" aria-label="Clients we protect">
+    <div class="hero-slider" id="heroSlider">
+        @foreach ($heroSlides as $index => $slide)
+            <article class="hero-slide{{ $index === 0 ? ' is-active' : '' }}" data-hero-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
+                <img class="home-hero__image" src="{{ asset($slide['image']) }}?v=logo1" alt="{{ $slide['alt'] }}" style="object-position: {{ $slide['position'] }};">
+                <div class="home-hero__veil"></div>
+                <div class="container">
+                    <p class="eyebrow">Clients we protect</p>
+                    @if ($index === 0)
+                        <h1>{{ $slide['title'] }}</h1>
+                    @else
+                        <h2 class="hero-slide__title">{{ $slide['title'] }}</h2>
+                    @endif
+                    <p class="home-hero__lead">{{ $slide['lead'] }}</p>
+                    <div class="hero-actions">
+                        <a class="btn-gold" href="{{ route('contact') }}">Request a Quote</a>
+                        <a class="btn-ghost" href="{{ $slide['href'] }}">{{ $slide['cta'] }}</a>
+                    </div>
+                    <ul class="hero-points">
+                        <li><strong>SIA licensed</strong><span>Trained, professional officers</span></li>
+                        <li><strong>24/7 cover</strong><span>Available every day of the year</span></li>
+                        <li><strong>Nation Wide</strong><span>Protection where you need it</span></li>
+                    </ul>
+                </div>
+            </article>
+        @endforeach
+    </div>
+    <div class="hero-slider__ui">
+        <button class="hero-slider__arrow" type="button" data-hero-prev aria-label="Previous service">
+            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <div class="hero-slider__dots" role="tablist" aria-label="Service slides">
+            @foreach ($heroSlides as $index => $slide)
+                <button class="hero-slider__dot{{ $index === 0 ? ' is-active' : '' }}" type="button" role="tab" aria-selected="{{ $index === 0 ? 'true' : 'false' }}" aria-label="{{ $slide['title'] }}" data-hero-dot="{{ $index }}"></button>
+            @endforeach
         </div>
-        <ul class="hero-points reveal">
-            <li><strong>SIA licensed</strong><span>Trained, professional officers</span></li>
-            <li><strong>24/7 cover</strong><span>Available every day of the year</span></li>
-            <li><strong>UK wide</strong><span>Protection where you need it</span></li>
-        </ul>
+        <button class="hero-slider__arrow" type="button" data-hero-next aria-label="Next service">
+            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </button>
     </div>
 </section>
 
@@ -55,7 +135,7 @@
         </div>
         <div class="service-grid">
             <a class="service-card reveal-on-scroll" href="{{ route('reception-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-reception-security-officer.jpg') }}?v=env1" alt="Reception security officer at a bright office front desk">
+                <img src="{{ asset('front-theme/images/trk-reception-security-officer.jpg') }}?v=logo1" alt="Female reception security officer in a TRK uniform at a bright office front desk">
                 <div class="service-card__body">
                     <h3>Concierge</h3>
                     <p>Front-of-house security that welcomes visitors while keeping access under control.</p>
@@ -63,7 +143,7 @@
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('site-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-construction-site-security-officer.jpg') }}?v=env1" alt="Construction site security officer in a hard hat at a daylight building site">
+                <img src="{{ asset('front-theme/images/trk-construction-site-security-officer.jpg') }}?v=logo1" alt="Construction site security officer in a hard hat at a daylight building site">
                 <div class="service-card__body">
                     <h3>Construction Site</h3>
                     <p>Protect equipment, materials, and premises from theft and unauthorised access.</p>
@@ -71,31 +151,31 @@
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('door-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-door-supervisor-security.jpg') }}?v=env1" alt="Door supervisor at a well-lit venue entrance with guests">
+                <img src="{{ asset('front-theme/images/trk-door-supervisor-security.jpg') }}?v=logo1" alt="Door supervisor at a well-lit venue entrance with guests">
                 <div class="service-card__body">
-                    <h3>Door Supervisor</h3>
+                    <h3>Door Supervisors</h3>
                     <p>Licensed door supervisors for crowd control, entry, and venue compliance.</p>
                     <span>Read more</span>
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('shopping-malls-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-shopping-mall-security-officer.jpg') }}?v=env1" alt="Shopping mall security officer walking through a bright shopping centre">
+                <img src="{{ asset('front-theme/images/trk-shopping-mall-security-officer.jpg') }}?v=logo1" alt="Shopping mall security officer walking through a bright shopping centre">
                 <div class="service-card__body">
-                    <h3>Shopping Malls</h3>
+                    <h3>Retail Security</h3>
                     <p>A calm, visible presence that keeps shoppers, staff, and retailers safe.</p>
                     <span>Read more</span>
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('events-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-event-security-officer.jpg') }}?v=env1" alt="Event security officer managing a crowd at a daytime outdoor event">
+                <img src="{{ asset('front-theme/images/trk-event-security-officer.jpg') }}?v=logo1" alt="Event security officer managing a crowd at a daytime outdoor event">
                 <div class="service-card__body">
-                    <h3>Event Security</h3>
+                    <h3>Events Teams</h3>
                     <p>Crowd management, access control, and incident prevention for events of every size.</p>
                     <span>Read more</span>
                 </div>
             </a>
             <a class="service-card reveal-on-scroll" href="{{ route('mobile-patrolling-security-detail') }}">
-                <img src="{{ asset('front-theme/images/trk-mobile-patrol-security-officer.jpg') }}?v=env1" alt="Mobile patrol security officer beside a patrol vehicle in a daylight industrial yard">
+                <img src="{{ asset('front-theme/images/trk-mobile-patrol-security-officer.jpg') }}?v=logo1" alt="Mobile patrol security officer beside a TRK-branded patrol vehicle in a daylight industrial yard">
                 <div class="service-card__body">
                     <h3>Mobile Patrolling</h3>
                     <p>Regular inspections and a rapid response across one site or several locations.</p>
@@ -116,9 +196,9 @@
                     TRK Protectors places professional security guards with shops, offices, construction sites, and commercial properties across the UK. Cover is available 24 hours a day, including nights, weekends, and bank holidays.
                 </p>
                 <ul class="about-points">
-                    <li><strong>SIA-licensed teams</strong><span>Static guards, mobile patrols, and event officers briefed for the site.</span></li>
-                    <li><strong>Vetted before deployment</strong><span>Clear DBS and BS7858 checks before anyone starts a shift.</span></li>
-                    <li><strong>A proactive brief</strong><span>The aim is to deter problems early and keep people, property, and operations moving.</span></li>
+                    <li><strong>SIA-Licensed Teams</strong><span>Static guards, mobile patrols, and event officers briefed for the site.</span></li>
+                    <li><strong>Vetted Before Deployment</strong><span>Clear DBS and Vetted Staff</span></li>
+                    <li><strong>A Proactive Brief</strong><span>The aim is to deter problems early and keep people, property, and operations moving.</span></li>
                 </ul>
                 <div class="hero-actions">
                     <a class="btn-ink" href="{{ route('about') }}">About the company</a>
@@ -126,7 +206,7 @@
                 </div>
             </div>
             <div class="about-feature__media">
-                <img src="{{ asset('front-theme/images/trk-protectors-security-officer-lobby.jpg') }}?v=faces2" alt="TRK Protectors security officer in a modern UK office lobby">
+                <img src="{{ asset('front-theme/images/trk-protectors-security-officer-lobby.jpg') }}?v=logo2" alt="TRK Protectors security officer in a navy blazer in a modern UK office lobby">
                 <div class="about-feature__note">
                     <strong>Clear DBS</strong>
                     <span>BS7858 vetted officers</span>
@@ -145,7 +225,7 @@
         <div class="feature-grid">
             <article class="feature-card reveal-on-scroll">
                 <i class="fa fa-shield" aria-hidden="true"></i>
-                <h3>First class service</h3>
+                <h3>First Class Service</h3>
                 <p>Officers who represent your site with a professional, consistent presence.</p>
             </article>
             <article class="feature-card reveal-on-scroll">
@@ -155,32 +235,32 @@
             </article>
             <article class="feature-card reveal-on-scroll">
                 <i class="fa fa-user-secret" aria-hidden="true"></i>
-                <h3>Health &amp; safety</h3>
+                <h3>Health &amp; Safety</h3>
                 <p>Working practices aligned with the standards your site already expects.</p>
             </article>
             <article class="feature-card reveal-on-scroll">
                 <i class="fa fa-check-circle" aria-hidden="true"></i>
-                <h3>Vetted staff</h3>
+                <h3>Vetted Staff</h3>
                 <p>Clear DBS and BS7858 screening before anyone is deployed.</p>
             </article>
             <article class="feature-card reveal-on-scroll">
                 <i class="fa fa-star" aria-hidden="true"></i>
-                <h3>Experienced teams</h3>
+                <h3>Experienced Teams</h3>
                 <p>People who have worked doors, sites, malls, and live events.</p>
             </article>
             <article class="feature-card reveal-on-scroll">
                 <i class="fa fa-line-chart" aria-hidden="true"></i>
-                <h3>Fair, clear rates</h3>
+                <h3>Fair, Clear Rates</h3>
                 <p>Competitive pricing without thinning out the quality of the cover.</p>
             </article>
             <article class="feature-card reveal-on-scroll">
                 <i class="fa fa-globe" aria-hidden="true"></i>
-                <h3>UK-wide coverage</h3>
+                <h3>UK-Wide Coverage</h3>
                 <p>One partner for locations across the United Kingdom.</p>
             </article>
             <article class="feature-card reveal-on-scroll">
                 <i class="fa fa-puzzle-piece" aria-hidden="true"></i>
-                <h3>Tailored plans</h3>
+                <h3>Tailored Plans</h3>
                 <p>Assignments shaped to the site, the hours, and the risk.</p>
             </article>
         </div>

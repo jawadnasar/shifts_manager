@@ -3,22 +3,22 @@
 
 @section('content')
 
-@section('title', 'Shopping Mall Security Services | TRK Protectors UK')
+@section('title', 'Retail Security Services | TRK Protectors UK')
 
 @section('meta_description', 'Protect shoppers, staff, and assets with TRK Protectors’ professional shopping mall security services. Our UK-based, SIA-licensed team provides crowd management, access control, and 24/7 protection for retail complexes and shopping centers.')
 @include('layouts.page-banner', [
-    'title' => 'Shopping mall security',
+    'title' => 'Retail Security',
     'lead' => 'A visible, professional presence for shoppers, retailers, and staff.',
-    'image' => asset('front-theme/images/trk-shopping-mall-security-banner.jpg') . '?v=env1',
+    'image' => asset('front-theme/images/trk-shopping-mall-security-banner.jpg') . '?v=logo1',
     'alt' => 'Shopping mall security officer in a bright shopping centre',
-    'crumb' => 'Shopping malls',
+    'crumb' => 'Retail Security',
 ])
 <div class="container page-section">
 <div class="article-wrap">
 
     <div class="row">
             <div class="col-12">
-                <h2 class="mb-3"><b>Shop with Confidence: TRK Protectors’ Unwavering Shopping Mall Security</b></h2>
+                <h2 class="mb-3"><b>Shop with Confidence: TRK Protectors’ Unwavering Retail Security</b></h2>
                 <p>
                 Amidst the bustling aisles, vibrant displays, and shoppers seeking their latest treasures, the importance of safety in shopping malls cannot be overstated. A secure shopping environment isn’t just a luxury – it’s a fundamental necessity that ensures visitors can explore, shop, and unwind without worry. At TRK Protectors, we specialize in providing comprehensive shopping mall security services that transform your mall into a haven of safety and comfort.
                 </p>
@@ -38,7 +38,7 @@
 
         <div class="row">
             <div class="col-12">
-                <h3 class="mt-4">The Crucial Role of Shopping Mall Security</h3>
+                <h3 class="mt-4">The Crucial Role of Retail Security</h3>
                 <p>
                 Shopping malls are not just retail spaces; they are thriving hubs of activity, attracting diverse crowds. With such foot traffic, it becomes imperative to address security concerns effectively. From preventing theft to responding swiftly in emergencies, shopping mall security is a multifaceted challenge.
                 </p>
@@ -47,7 +47,7 @@
 
         <div class="row">
             <div class="col-12">
-                <h3 class="mt-4"><b>TRK Protectors’ Expertise in Shopping Mall Security</b></h3>
+                <h3 class="mt-4"><b>TRK Protectors’ Expertise in Retail Security</b></h3>
                 <p>
                 Our shopping mall security services are meticulously designed to cater to the unique demands of retail environments:
                 </p>

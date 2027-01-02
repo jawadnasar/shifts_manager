@@ -3,22 +3,22 @@
 
 @section('content')
 
-@section('title', 'Event Security Services | TRK Protectors UK')
+@section('title', 'Events Teams | TRK Protectors UK')
 
 @section('meta_description', 'Ensure safe and successful events with TRK Protectors’ professional event security services across the UK. Our SIA-licensed team provides crowd management, access control, and 24/7 protection for concerts, corporate events, private parties, and public gatherings.')
 @include('layouts.page-banner', [
-    'title' => 'Event security',
+    'title' => 'Events Teams',
     'lead' => 'Crowd management and access control so the event can run as planned.',
-    'image' => asset('front-theme/images/trk-event-security-banner.jpg') . '?v=env1',
+    'image' => asset('front-theme/images/trk-event-security-banner.jpg') . '?v=logo1',
     'alt' => 'Event security officer managing a daytime outdoor event',
-    'crumb' => 'Events',
+    'crumb' => 'Events Teams',
 ])
 <div class="container page-section">
 <div class="article-wrap">
 
     <div class="row">
             <div class="col-12">
-                <h2 class="mb-3"><b>Ensuring Seamless Celebrations: TRK Protectors’ Events Security Services</b></h2>
+                <h2 class="mb-3"><b>Ensuring Seamless Celebrations: TRK Protectors’ Events Teams</b></h2>
                 <p>
                 From grand galas to intimate gatherings, events bring people together to celebrate, connect, and create memories. However, the success of any event relies on more than just the festivities – it hinges on the safety and security of all attendees. At TRK Protectors, we specialize in providing comprehensive events security services that ensure your gatherings are not only enjoyable but also secure.
                 </p>
@@ -27,7 +27,7 @@
 
         <div class="row">
             <div class="col-12">
-                <h3 class="mt-4"><b>The Essence of Events Security</b></h3>
+                <h3 class="mt-4"><b>The Essence of Events Teams</b></h3>
                 <p>
                 Events of all sizes and types present unique security challenges. Large crowds, varying entry points, and potential risks call for a strategic security approach that maintains a safe environment without dampening the festive spirit.
                 </p>
@@ -36,7 +36,7 @@
 
         <div class="row">
             <div class="col-12">
-                <h3 class="mt-4">TRK Protectors’ Expertise in Events Security</h3>
+                <h3 class="mt-4">TRK Protectors’ Expertise in Events Teams</h3>
                 <p>
                 Our events security services are designed to seamlessly blend security measures with the vibrant atmosphere of your event:
                 </p>

@@ -21,12 +21,12 @@
             <div>
                 <h2>Services</h2>
                 <ul>
-                    <li><a href="{{ route('reception-security-detail') }}">Reception</a></li>
+                    <li><a href="{{ route('reception-security-detail') }}">Concierge</a></li>
                     <li><a href="{{ route('site-security-detail') }}">Construction site</a></li>
-                    <li><a href="{{ route('door-security-detail') }}">Door supervisor</a></li>
-                    <li><a href="{{ route('events-security-detail') }}">Event security</a></li>
+                    <li><a href="{{ route('door-security-detail') }}">Door Supervisors</a></li>
+                    <li><a href="{{ route('events-security-detail') }}">Events Teams</a></li>
                     <li><a href="{{ route('mobile-patrolling-security-detail') }}">Mobile patrolling</a></li>
-                    <li><a href="{{ route('shopping-malls-security-detail') }}">Shopping malls</a></li>
+                    <li><a href="{{ route('shopping-malls-security-detail') }}">Retail Security</a></li>
                 </ul>
             </div>
             <div class="footer-contact">

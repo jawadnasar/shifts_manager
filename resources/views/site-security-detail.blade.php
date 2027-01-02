@@ -9,7 +9,7 @@
 @include('layouts.page-banner', [
     'title' => 'Construction site security',
     'lead' => 'Protect equipment, materials, and the people working the site.',
-    'image' => asset('front-theme/images/trk-construction-site-security-banner.jpg') . '?v=env1',
+    'image' => asset('front-theme/images/trk-construction-site-security-banner.jpg') . '?v=logo1',
     'alt' => 'Construction site security officer wearing a hard hat at a daylight UK building site',
     'crumb' => 'Construction site',
 ])

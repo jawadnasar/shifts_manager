@@ -52,12 +52,12 @@
                         <a class="nav-drop__link" href="{{ route('services') }}">Services</a>
                         <button class="nav-drop__toggle" type="button" aria-label="Show services"></button>
                         <ul class="nav-drop__menu">
-                            <li><a class="{{ Route::currentRouteName() == 'reception-security-detail' ? 'is-active' : '' }}" href="{{ route('reception-security-detail') }}">Reception</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'reception-security-detail' ? 'is-active' : '' }}" href="{{ route('reception-security-detail') }}">Concierge</a></li>
                             <li><a class="{{ Route::currentRouteName() == 'site-security-detail' ? 'is-active' : '' }}" href="{{ route('site-security-detail') }}">Construction Site</a></li>
-                            <li><a class="{{ Route::currentRouteName() == 'door-security-detail' ? 'is-active' : '' }}" href="{{ route('door-security-detail') }}">Door Supervisor</a></li>
-                            <li><a class="{{ Route::currentRouteName() == 'events-security-detail' ? 'is-active' : '' }}" href="{{ route('events-security-detail') }}">Event Security</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'door-security-detail' ? 'is-active' : '' }}" href="{{ route('door-security-detail') }}">Door Supervisors</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'events-security-detail' ? 'is-active' : '' }}" href="{{ route('events-security-detail') }}">Events Teams</a></li>
                             <li><a class="{{ Route::currentRouteName() == 'mobile-patrolling-security-detail' ? 'is-active' : '' }}" href="{{ route('mobile-patrolling-security-detail') }}">Mobile Patrolling</a></li>
-                            <li><a class="{{ Route::currentRouteName() == 'shopping-malls-security-detail' ? 'is-active' : '' }}" href="{{ route('shopping-malls-security-detail') }}">Shopping Malls</a></li>
+                            <li><a class="{{ Route::currentRouteName() == 'shopping-malls-security-detail' ? 'is-active' : '' }}" href="{{ route('shopping-malls-security-detail') }}">Retail Security</a></li>
                         </ul>
                     </li>
                     <li class="{{ Route::currentRouteName() == 'reviews' ? 'is-active' : '' }}">
