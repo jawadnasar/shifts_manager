@@ -7,6 +7,18 @@
 @php
     $heroSlides = [
         [
+            'eyebrow' => 'United Kingdom · Professional security',
+            'title' => 'Protect your business',
+            'title_html' => 'Protect your business <span>with expert security.</span>',
+            'lead' => 'Dedicated, SIA-licensed teams for retail, construction, events, and commercial sites. Reliable protection, tailored to the way you operate.',
+            'image' => 'front-theme/images/hero-bg.jpg',
+            'alt' => 'Security officer in a vehicle, ready to respond',
+            'href' => route('services'),
+            'cta' => 'View Services',
+            'position' => '72% center',
+        ],
+        [
+            'eyebrow' => 'Clients we protect',
             'title' => 'Concierge',
             'lead' => 'Front-of-house security that welcomes visitors, screens arrivals, and keeps access under control at offices, hotels, and commercial buildings.',
             'image' => 'front-theme/images/trk-reception-security-officer.jpg',
@@ -16,6 +28,7 @@
             'position' => '58% 18%',
         ],
         [
+            'eyebrow' => 'Clients we protect',
             'title' => 'Construction Site',
             'lead' => 'Construction security that protects equipment, materials, and premises from theft, vandalism, and unauthorised access.',
             'image' => 'front-theme/images/trk-construction-site-security-officer.jpg',
@@ -25,6 +38,7 @@
             'position' => '28% 18%',
         ],
         [
+            'eyebrow' => 'Clients we protect',
             'title' => 'Door Supervisors',
             'lead' => 'Licensed door supervisors for crowd control, identity checks, entry management, and venue compliance.',
             'image' => 'front-theme/images/trk-door-supervisor-security.jpg',
@@ -34,6 +48,7 @@
             'position' => '32% 20%',
         ],
         [
+            'eyebrow' => 'Clients we protect',
             'title' => 'Retail Security',
             'lead' => 'A calm, visible presence that keeps shoppers, staff, and retailers safe across stores and shopping centres.',
             'image' => 'front-theme/images/trk-shopping-mall-security-officer.jpg',
@@ -43,6 +58,7 @@
             'position' => '62% 16%',
         ],
         [
+            'eyebrow' => 'Clients we protect',
             'title' => 'Events Teams',
             'lead' => 'Crowd management, access control, and incident prevention for events of every size.',
             'image' => 'front-theme/images/trk-event-security-officer.jpg',
@@ -52,6 +68,7 @@
             'position' => '30% 18%',
         ],
         [
+            'eyebrow' => 'Clients we protect',
             'title' => 'Mobile Patrolling',
             'lead' => 'Regular inspections and a rapid response across one site or several locations, with TRK-branded patrol cover.',
             'image' => 'front-theme/images/trk-mobile-patrol-security-officer.jpg',
@@ -63,16 +80,16 @@
     ];
 @endphp
 
-<section class="home-hero home-hero--slider" aria-roledescription="carousel" aria-label="Clients we protect">
+<section class="home-hero home-hero--slider" aria-roledescription="carousel" aria-label="Home highlights">
     <div class="hero-slider" id="heroSlider">
         @foreach ($heroSlides as $index => $slide)
             <article class="hero-slide{{ $index === 0 ? ' is-active' : '' }}" data-hero-slide="{{ $index }}" aria-hidden="{{ $index === 0 ? 'false' : 'true' }}">
-                <img class="home-hero__image" src="{{ asset($slide['image']) }}?v=logo1" alt="{{ $slide['alt'] }}" style="object-position: {{ $slide['position'] }};">
+                <img class="home-hero__image" src="{{ asset($slide['image']) }}{{ $index === 0 ? '' : '?v=logo1' }}" alt="{{ $slide['alt'] }}" style="object-position: {{ $slide['position'] }};">
                 <div class="home-hero__veil"></div>
                 <div class="container">
-                    <p class="eyebrow">Clients we protect</p>
+                    <p class="eyebrow">{{ $slide['eyebrow'] }}</p>
                     @if ($index === 0)
-                        <h1>{{ $slide['title'] }}</h1>
+                        <h1>{!! $slide['title_html'] !!}</h1>
                     @else
                         <h2 class="hero-slide__title">{{ $slide['title'] }}</h2>
                     @endif
@@ -91,15 +108,15 @@
         @endforeach
     </div>
     <div class="hero-slider__ui">
-        <button class="hero-slider__arrow" type="button" data-hero-prev aria-label="Previous service">
+        <button class="hero-slider__arrow" type="button" data-hero-prev aria-label="Previous slide">
             <i class="fa fa-chevron-left" aria-hidden="true"></i>
         </button>
-        <div class="hero-slider__dots" role="tablist" aria-label="Service slides">
+        <div class="hero-slider__dots" role="tablist" aria-label="Hero slides">
             @foreach ($heroSlides as $index => $slide)
                 <button class="hero-slider__dot{{ $index === 0 ? ' is-active' : '' }}" type="button" role="tab" aria-selected="{{ $index === 0 ? 'true' : 'false' }}" aria-label="{{ $slide['title'] }}" data-hero-dot="{{ $index }}"></button>
             @endforeach
         </div>
-        <button class="hero-slider__arrow" type="button" data-hero-next aria-label="Next service">
+        <button class="hero-slider__arrow" type="button" data-hero-next aria-label="Next slide">
             <i class="fa fa-chevron-right" aria-hidden="true"></i>
         </button>
     </div>
